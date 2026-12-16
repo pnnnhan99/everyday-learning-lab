@@ -43,6 +43,10 @@ The current persistence approach is suitable only as a prototype. Local file wri
 
 The project implements server-side authorization for all mutation endpoints (POST, PUT, DELETE) to protect scientific content from unauthorized modification.
 
+## UI/UX design handoff
+
+The Google Stitch design references and implementation contract are in [docs/design/stitch](docs/design/stitch/README.md). They are isolated from production code; the [screen map](docs/design/stitch/SCREEN_MAP.md) and [Codex implementation prompt](docs/design/stitch/CODEX_PROMPT.md) explain how to extend the existing MVP without replacing its functionality.
+
 ## Languages
 
 The interface ships in Vietnamese (`vi`, the default) and English (`en`). The header language toggle updates the whole client-rendered UI immediately and remembers the choice in `localStorage` (`ess:locale`); the document `lang` attribute follows the active locale.

@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Stitch HTML is a design reference, not an application class source. */
+@source not "../docs/design/stitch";
 
 :root {
   --background: #ffffff;
