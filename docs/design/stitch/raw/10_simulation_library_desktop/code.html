@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="vi" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phòng mô phỏng — Everyday Learning Lab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#142B49',
+        'brand-blue': '#2563EB',
+        'chemistry': '#0D9488',
+        'chemistry-text': '#0F766E',
+        'chemistry-container': '#CCFBF1',
+        'on-chemistry-container': '#115E59',
+        'physics': '#7C3AED',
+        'physics-text': '#6D28D9',
+        'physics-container': '#EDE9FE',
+        'on-physics-container': '#4C1D95',
+        'biology': '#16A34A',
+        'biology-text': '#15803D',
+        'biology-container': '#DCFCE7',
+        'on-biology-container': '#14532D',
+        'mathematics': '#D97706',
+        'mathematics-text': '#B45309',
+        'mathematics-container': '#FEF3C7',
+        'on-mathematics-container': '#78350F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#142B49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBF1FF',
+        'light-on-primary-container': '#142B49',
+        'light-secondary': '#2563EB',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#1E3A8A',
+        'light-tertiary': '#0F766E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#115E59',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#64748B',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#B2C8ED',
+        'dark-on-primary': '#0B1C30',
+        'dark-primary-container': '#142B49',
+        'dark-on-primary-container': '#EBF1FF',
+        'dark-secondary': '#60A5FA',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E3A8A',
+        'dark-on-secondary-container': '#DBEAFE',
+        'dark-tertiary': '#5EEAD4',
+        'dark-on-tertiary': '#042F2E',
+        'dark-tertiary-container': '#115E59',
+        'dark-on-tertiary-container': '#CCFBF1',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#111A2E',
+        'dark-surface-container-lowest': '#080E1A',
+        'dark-surface-container-low': '#111A2E',
+        'dark-surface-container': '#182338',
+        'dark-surface-container-high': '#22304A',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#26354F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Source Sans 3"', 'sans-serif'],
+        'headline': ['"Source Sans 3"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Source+Sans+3:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Desktop Sidebar -->
+    <aside aria-label="Điều hướng chính" class="w-60 shrink-0 min-h-[1024px] bg-light-surface dark:bg-dark-surface border-r border-light-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-2 py-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">biotech</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight">Everyday Lab</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Khoa học tương tác</span>
+          </div>
+        </div>
+        <nav class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="px-3 py-1 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Công cụ khoa học</span>
+            <a href="#periodic-table" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container font-body text-body-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+              <span>Bảng tuần hoàn</span>
+            </a>
+            <a href="#chem-lab" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container font-body text-body-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">experiment</span>
+              <span>Phòng thí nghiệm Hóa</span>
+            </a>
+            <a href="#sim-lab" aria-current="page" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">tune</span>
+              <span>Phòng mô phỏng</span>
+            </a>
+            <a href="#3d-lab" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container font-body text-body-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_in_ar</span>
+              <span>Phòng thí nghiệm 3D</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-light-outline-variant">
+        <a href="#home" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant font-body text-body-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Về Trang chủ</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-20 h-16 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <h1 class="font-headline text-title-lg text-light-on-surface whitespace-nowrap">Thư viện Mô phỏng Khoa học</h1>
+          <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm whitespace-nowrap">4 mô phỏng khả dụng</span>
+        </div>
+        <a href="#3d-lab" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_in_ar</span>
+          <span>Mở Phòng thí nghiệm 3D</span>
+        </a>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Search & Subject Filter -->
+        <section class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <input type="search" aria-label="Tìm mô phỏng" placeholder="Tìm mô phỏng (ném xiên, phân số, axit-bazơ, CO2)..." class="flex-1 min-w-[240px] min-h-[44px] px-3.5 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="min-h-[40px] px-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Tất cả</button>
+            <button type="button" class="min-h-[40px] px-3.5 rounded-full bg-physics-container text-on-physics-container font-label text-label-md">Vật lý</button>
+            <button type="button" class="min-h-[40px] px-3.5 rounded-full bg-mathematics-container text-on-mathematics-container font-label text-label-md">Toán học</button>
+            <button type="button" class="min-h-[40px] px-3.5 rounded-full bg-chemistry-container text-on-chemistry-container font-label text-label-md">Hóa học</button>
+            <button type="button" class="min-h-[40px] px-3.5 rounded-full bg-biology-container text-on-biology-container font-label text-label-md">Sinh học</button>
+          </div>
+        </section>
+
+        <!-- 4 Available Simulations Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-physics-container text-on-physics-container font-label text-label-sm">Vật lý</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">3 tham số điều chỉnh</span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface">Chuyển động Ném xiên (Projectile Motion)</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Điều chỉnh vận tốc ban đầu (v₀), góc bắn (θ) và gia tốc trọng trường (g) để quan sát quỹ đạo parabol và tầm bay xa.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">v₀ · θ · g</span>
+              <a href="#sim-projectile" class="inline-flex items-center gap-1 font-label text-label-lg text-light-secondary hover:underline">Mở mô phỏng →</a>
+            </footer>
+          </article>
+
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-mathematics-container text-on-mathematics-container font-label text-label-sm">Toán học</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">4 tham số điều chỉnh</span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface">So sánh Phân số &amp; Tỉ lệ</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Thay đổi tử số và mẫu số của hai phân số để trực quan hóa độ lớn, phân số tương đương và quy đồng mẫu.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">a/b vs c/d</span>
+              <a href="#sim-fractions" class="inline-flex items-center gap-1 font-label text-label-lg text-light-secondary hover:underline">Mở mô phỏng →</a>
+            </footer>
+          </article>
+
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-chemistry-container text-on-chemistry-container font-label text-label-sm">Hóa học</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">2 tham số điều chỉnh</span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface">Mô hình pH Axit / Bazơ Giáo dục</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Điều chỉnh nồng độ và độ mạnh axit/bazơ để quan sát sự thay đổi pH trên thang đo từ 0 đến 14.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">pH · Nồng độ</span>
+              <a href="#sim-ph" class="inline-flex items-center gap-1 font-label text-label-lg text-light-secondary hover:underline">Mở mô phỏng →</a>
+            </footer>
+          </article>
+
+          <article class="bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-biology-container text-on-biology-container font-label text-label-sm">Sinh học</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">2 tham số điều chỉnh</span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface">Mô hình Trao đổi khí CO₂ / O₂</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Thay đổi cường độ ánh sáng và nồng độ CO₂ để theo dõi tốc độ quang hợp minh họa của thực vật.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">Ánh sáng · CO₂</span>
+              <a href="#sim-bio" class="inline-flex items-center gap-1 font-label text-label-lg text-light-secondary hover:underline">Mở mô phỏng →</a>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

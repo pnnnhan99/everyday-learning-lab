@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="vi" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết nguyên tố: Oxy (O) — Everyday Learning Lab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#142B49',
+        'brand-blue': '#2563EB',
+        'chemistry': '#0D9488',
+        'chemistry-text': '#0F766E',
+        'chemistry-container': '#CCFBF1',
+        'on-chemistry-container': '#115E59',
+        'physics': '#7C3AED',
+        'physics-text': '#6D28D9',
+        'physics-container': '#EDE9FE',
+        'on-physics-container': '#4C1D95',
+        'biology': '#16A34A',
+        'biology-text': '#15803D',
+        'biology-container': '#DCFCE7',
+        'on-biology-container': '#14532D',
+        'mathematics': '#D97706',
+        'mathematics-text': '#B45309',
+        'mathematics-container': '#FEF3C7',
+        'on-mathematics-container': '#78350F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#142B49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBF1FF',
+        'light-on-primary-container': '#142B49',
+        'light-secondary': '#2563EB',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#1E3A8A',
+        'light-tertiary': '#0F766E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#115E59',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#64748B',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#B2C8ED',
+        'dark-on-primary': '#0B1C30',
+        'dark-primary-container': '#142B49',
+        'dark-on-primary-container': '#EBF1FF',
+        'dark-secondary': '#60A5FA',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E3A8A',
+        'dark-on-secondary-container': '#DBEAFE',
+        'dark-tertiary': '#5EEAD4',
+        'dark-on-tertiary': '#042F2E',
+        'dark-tertiary-container': '#115E59',
+        'dark-on-tertiary-container': '#CCFBF1',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#111A2E',
+        'dark-surface-container-lowest': '#080E1A',
+        'dark-surface-container-low': '#111A2E',
+        'dark-surface-container': '#182338',
+        'dark-surface-container-high': '#22304A',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#26354F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Source Sans 3"', 'sans-serif'],
+        'headline': ['"Source Sans 3"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Source+Sans+3:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] bg-light-surface-container-low dark:bg-dark-background p-gutter-lg flex flex-col gap-gutter-lg max-w-5xl mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Switcher for Example Elements (O, C, Fe, H) -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+      <a href="#periodic-table" class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-2 rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Quay lại Bảng tuần hoàn</span>
+      </a>
+      <div role="tablist" aria-label="Chọn nguyên tố mẫu" class="inline-flex gap-1 p-1 rounded bg-light-surface dark:bg-dark-surface border border-light-outline-variant">
+        <button type="button" data-el="O" class="el-tab min-h-[36px] px-3 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-md cursor-pointer">O (8) Oxy</button>
+        <button type="button" data-el="C" class="el-tab min-h-[36px] px-3 rounded-sm text-light-on-surface-variant font-label text-label-md cursor-pointer">C (6) Cacbon</button>
+        <button type="button" data-el="Fe" class="el-tab min-h-[36px] px-3 rounded-sm text-light-on-surface-variant font-label text-label-md cursor-pointer">Fe (26) Sắt</button>
+        <button type="button" data-el="H" class="el-tab min-h-[36px] px-3 rounded-sm text-light-on-surface-variant font-label text-label-md cursor-pointer">H (1) Hydro</button>
+      </div>
+    </div>
+
+    <!-- Element Detail Modal/Drawer Card -->
+    <article role="dialog" aria-labelledby="el-title" class="bg-light-surface dark:bg-dark-surface rounded-lg border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Header Identity -->
+      <header class="flex flex-wrap items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-20 h-20 rounded-md bg-biology-container text-on-biology-container border border-light-outline-variant flex flex-col items-center justify-center shrink-0">
+            <span id="el-z" class="font-mono text-label-md leading-none">8</span>
+            <span id="el-sym" class="font-mono text-headline-lg font-bold leading-tight">O</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 id="el-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Oxy (Oxygen)</h1>
+              <span id="el-cat" class="px-2.5 py-0.5 rounded-full bg-biology-container text-on-biology-container font-label text-label-sm">Phi kim</span>
+            </div>
+            <p id="el-mass" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Khối lượng nguyên tử chuẩn: 15.999 u (giá trị quy ước IUPAC)</p>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">Chu kỳ 2 · Nhóm 16 · Phân khối p</span>
+              <span class="px-2 py-0.5 rounded bg-biology-container text-on-biology-container font-label text-label-sm">Đã rà soát khoa học</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Core Atomic & Physical Grid -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Cấu hình electron</span>
+          <span id="el-config" class="font-mono text-mono-md text-light-primary font-bold">1s² 2s² 2p⁴</span>
+          <span id="el-shells" class="font-body text-body-sm text-light-on-surface-variant">Lớp vỏ: 2, 6</span>
+        </div>
+        <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Trạng thái chuẩn (298 K)</span>
+          <span id="el-state" class="font-title text-title-md text-light-on-surface">Chất khí (Không màu)</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Điều kiện áp suất 1 atm</span>
+        </div>
+        <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Phát hiện</span>
+          <span id="el-discovery" class="font-title text-title-md text-light-on-surface">1774 · Scheele &amp; Priestley</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Lịch sử hóa học cổ điển</span>
+        </div>
+      </section>
+
+      <!-- Progressive Disclosure Sections -->
+      <section class="flex flex-col gap-gutter-sm">
+        <details open class="rounded border border-light-outline-variant p-gutter-md">
+          <summary class="font-title text-title-md text-light-on-surface cursor-pointer">Tính chất vật lý &amp; hóa học</summary>
+          <p id="el-props" class="font-body text-body-md text-light-on-surface-variant mt-2">
+            Oxy có độ âm điện cao (3,44 theo thang Pauling), dễ dàng tạo hợp chất oxit với hầu hết các nguyên tố khác. Ở dạng phân tử O₂, oxy duy trì sự hô hấp và sự cháy.
+          </p>
+        </details>
+
+        <details open class="rounded border border-light-outline-variant p-gutter-md">
+          <summary class="font-title text-title-md text-light-on-surface cursor-pointer">Ứng dụng trong đời sống</summary>
+          <p id="el-apps" class="font-body text-body-md text-light-on-surface-variant mt-2">
+            Chiếm khoảng 21% thể tích khí quyển, thiết yếu cho hô hấp sinh học, hỗ trợ y tế, hàn cắt kim loại và xử lý nước.
+          </p>
+        </details>
+
+        <details class="rounded border border-light-outline-variant p-gutter-md">
+          <summary class="font-title text-title-md text-light-on-surface cursor-pointer">Ghi chú dữ liệu không chắc chắn &amp; Nguồn tham khảo</summary>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-2">
+            Các giá trị khối lượng nguyên tử chuẩn có thể biểu diễn dưới dạng khoảng giá trị hoặc giá trị quy ước theo IUPAC CIAAW. Đối với nguyên tố phóng xạ tổng hợp (như Z &gt; 94), dữ liệu nhiệt độ nóng chảy/sôi không khả dụng do thời gian bán rã cực ngắn. Nguồn: IUPAC &amp; Royal Society of Chemistry.
+          </p>
+        </details>
+      </section>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      var DATA = {
+        O: { z: "8", sym: "O", title: "Oxy (Oxygen)", cat: "Phi kim", mass: "Khối lượng nguyên tử chuẩn: 15.999 u (giá trị quy ước IUPAC)", config: "1s² 2s² 2p⁴", shells: "Lớp vỏ: 2, 6", state: "Chất khí (Không màu)", disc: "1774 · Scheele & Priestley", props: "Oxy có độ âm điện cao, dễ dàng tạo hợp chất oxit với hầu hết các nguyên tố khác. Ở dạng phân tử O₂, oxy duy trì sự hô hấp và sự cháy.", apps: "Chiếm khoảng 21% thể tích khí quyển, thiết yếu cho hô hấp sinh học, hỗ trợ y tế và xử lý nước." },
+        C: { z: "6", sym: "C", title: "Cacbon (Carbon)", cat: "Phi kim", mass: "Khối lượng nguyên tử chuẩn: 12.011 u (giá trị quy ước IUPAC)", config: "1s² 2s² 2p²", shells: "Lớp vỏ: 2, 4", state: "Chất rắn (Than chì / Kim cương)", disc: "Thời tiền sử", props: "Cacbon có khả năng tạo 4 liên kết cộng hóa trị bền vững, hình thành mạch cacbon đa dạng làm nền tảng cho hóa học hữu cơ.", apps: "Thành phần cốt lõi của mọi hợp chất hữu cơ, vật liệu graphene, sợi carbon và lọc nước." },
+        Fe: { z: "26", sym: "Fe", title: "Sắt (Iron)", cat: "Kim loại chuyển tiếp", mass: "Khối lượng nguyên tử chuẩn: 55.845 u", config: "[Ar] 3d⁶ 4s²", shells: "Lớp vỏ: 2, 8, 14, 2", state: "Chất rắn (Kim loại ánh xám)", disc: "Thời cổ đại", props: "Sắt có tính nhiễm từ, dẫn điện và dẫn nhiệt tốt, dễ bị oxi hóa tạo gỉ sắt trong môi trường ẩm.", apps: "Sản xuất thép xây dựng, chế tạo máy và là thành phần của hemoglobin vận chuyển oxy trong máu." },
+        H: { z: "1", sym: "H", title: "Hydro (Hydrogen)", cat: "Phi kim", mass: "Khối lượng nguyên tử chuẩn: 1.008 u (giá trị quy ước IUPAC)", config: "1s¹", shells: "Lớp vỏ: 1", state: "Chất khí (Nhẹ nhất)", disc: "1766 · Henry Cavendish", props: "Nguyên tố nhẹ nhất và phổ biến nhất trong vũ trụ, dễ cháy trong oxy tạo thành nước (H₂O).", apps: "Nhiên liệu sạch trong pin nhiên liệu, tổng hợp amoniac và có mặt trong mọi phân tử nước." }
+      };
+      document.querySelectorAll('.el-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var d = DATA[btn.getAttribute('data-el')];
+          if (!d) return;
+          document.getElementById('el-z').textContent = d.z;
+          document.getElementById('el-sym').textContent = d.sym;
+          document.getElementById('el-title').textContent = d.title;
+          document.getElementById('el-cat').textContent = d.cat;
+          document.getElementById('el-mass').textContent = d.mass;
+          document.getElementById('el-config').textContent = d.config;
+          document.getElementById('el-shells').textContent = d.shells;
+          document.getElementById('el-state').textContent = d.state;
+          document.getElementById('el-discovery').textContent = d.disc;
+          document.getElementById('el-props').textContent = d.props;
+          document.getElementById('el-apps').textContent = d.apps;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

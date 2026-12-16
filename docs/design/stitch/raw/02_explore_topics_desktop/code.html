@@ -1,0 +1,521 @@
+<!DOCTYPE html><html lang="vi" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khám phá chủ đề — Everyday Learning Lab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#142B49',
+        'brand-blue': '#2563EB',
+        'chemistry': '#0D9488',
+        'chemistry-text': '#0F766E',
+        'chemistry-container': '#CCFBF1',
+        'on-chemistry-container': '#115E59',
+        'physics': '#7C3AED',
+        'physics-text': '#6D28D9',
+        'physics-container': '#EDE9FE',
+        'on-physics-container': '#4C1D95',
+        'biology': '#16A34A',
+        'biology-text': '#15803D',
+        'biology-container': '#DCFCE7',
+        'on-biology-container': '#14532D',
+        'mathematics': '#D97706',
+        'mathematics-text': '#B45309',
+        'mathematics-container': '#FEF3C7',
+        'on-mathematics-container': '#78350F',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#142B49',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBF1FF',
+        'light-on-primary-container': '#142B49',
+        'light-secondary': '#2563EB',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#1E3A8A',
+        'light-tertiary': '#0F766E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCFBF1',
+        'light-on-tertiary-container': '#115E59',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#7F1D1D',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#64748B',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#B2C8ED',
+        'dark-on-primary': '#0B1C30',
+        'dark-primary-container': '#142B49',
+        'dark-on-primary-container': '#EBF1FF',
+        'dark-secondary': '#60A5FA',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E3A8A',
+        'dark-on-secondary-container': '#DBEAFE',
+        'dark-tertiary': '#5EEAD4',
+        'dark-on-tertiary': '#042F2E',
+        'dark-tertiary-container': '#115E59',
+        'dark-on-tertiary-container': '#CCFBF1',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#111A2E',
+        'dark-surface-container-lowest': '#080E1A',
+        'dark-surface-container-low': '#111A2E',
+        'dark-surface-container': '#182338',
+        'dark-surface-container-high': '#22304A',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#26354F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Source Sans 3"', 'sans-serif'],
+        'headline': ['"Source Sans 3"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Source+Sans+3:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Desktop Sidebar (Shell Parity) -->
+    <aside id="desktop-sidebar" aria-label="Điều hướng chính" class="w-64 shrink-0 min-h-[1024px] bg-light-surface dark:bg-dark-surface border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm px-2 py-1">
+          <a href="#home" class="flex items-center gap-gutter-sm rounded">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">biotech</span>
+            </span>
+            <div class="sidebar-label flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">Everyday Lab</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Khoa học tương tác</span>
+            </div>
+          </a>
+          <button type="button" aria-label="Thu gọn thanh bên" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Khám phá</span>
+            <a href="#home" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-body-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+              <span class="sidebar-label">Trang chủ</span>
+            </a>
+            <a href="#explore" aria-current="page" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+              <span class="sidebar-label">Khám phá chủ đề</span>
+            </a>
+            <a href="#challenges" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-body-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_objects</span>
+              <span class="sidebar-label">Thử thách thực tế</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Học tập</span>
+            <a href="#chemistry" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-body text-body-md">
+              <span class="material-symbols-outlined text-[20px] text-chemistry-text dark:text-dark-tertiary" aria-hidden="true">science</span>
+              <span class="sidebar-label">Hóa học</span>
+            </a>
+            <a href="#physics" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-body text-body-md">
+              <span class="material-symbols-outlined text-[20px] text-physics-text dark:text-dark-secondary" aria-hidden="true">bolt</span>
+              <span class="sidebar-label">Vật lý</span>
+            </a>
+            <a href="#biology" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-body text-body-md">
+              <span class="material-symbols-outlined text-[20px] text-biology-text dark:text-dark-tertiary" aria-hidden="true">eco</span>
+              <span class="sidebar-label">Sinh học</span>
+            </a>
+            <a href="#mathematics" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-body text-body-md">
+              <span class="material-symbols-outlined text-[20px] text-mathematics-text dark:text-dark-secondary" aria-hidden="true">calculate</span>
+              <span class="sidebar-label">Toán học</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Công cụ khoa học</span>
+            <a href="#periodic-table" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-body text-body-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+              <span class="sidebar-label">Bảng tuần hoàn</span>
+            </a>
+            <a href="#chem-lab" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-body text-body-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">experiment</span>
+              <span class="sidebar-label">Phòng thí nghiệm Hóa</span>
+            </a>
+            <a href="#sim-lab" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-body text-body-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+              <span class="sidebar-label">Phòng mô phỏng</span>
+            </a>
+            <a href="#3d-lab" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-body text-body-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_in_ar</span>
+              <span class="sidebar-label">Phòng thí nghiệm 3D</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <span class="sidebar-label px-3 py-1 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Tài liệu tham khảo</span>
+            <a href="#elements" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-body text-body-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+              <span class="sidebar-label">Danh mục chất</span>
+            </a>
+            <a href="#reactions" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-body text-body-md">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">compare_arrows</span>
+              <span class="sidebar-label">Danh mục phản ứng</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1">
+        <a href="#profile" class="flex items-center gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-body text-body-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span class="sidebar-label">Hồ sơ &amp; Tùy chọn</span>
+        </a>
+        <a href="#admin" class="flex items-center justify-between gap-gutter-sm min-h-[40px] px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container font-body text-body-md">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+            <span class="sidebar-label">Quản trị</span>
+          </span>
+          <span class="sidebar-label px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Staff</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Khám phá chủ đề</h1>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+            6 chủ đề khả dụng · 2 sắp ra mắt
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div role="group" aria-label="Chọn ngôn ngữ" class="inline-flex items-center p-0.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <button type="button" aria-pressed="true" class="min-h-[36px] px-2.5 rounded-sm bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary font-label text-label-md border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">VI</button>
+            <button type="button" aria-pressed="false" class="min-h-[36px] px-2.5 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md cursor-pointer">EN</button>
+          </div>
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Chuyển giao diện sáng tối" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+          <a href="#profile" aria-label="Hồ sơ học tập" class="inline-flex items-center gap-gutter-sm min-h-[40px] px-2.5 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">ML</span>
+            <span class="hidden xl:inline font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Minh Lâm</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Search & Filter Bar -->
+        <section aria-label="Tìm kiếm và bộ lọc chủ đề" class="bg-light-surface dark:bg-dark-surface rounded-md border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center">
+            <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="lg:col-span-6 relative flex items-center w-full">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+              <input id="topic-search" type="search" aria-label="Tìm kiếm chủ đề học tập" placeholder="Tìm theo tên bài học, khái niệm hoặc mô phỏng..." class="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant focus:border-light-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary font-body text-body-md">
+            </form>
+
+            <div class="lg:col-span-6 flex flex-wrap items-center justify-end gap-gutter-sm">
+              <label for="difficulty-filter" class="sr-only">Độ khó</label>
+              <select id="difficulty-filter" class="min-h-[44px] px-3 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                <option value="all">Tất cả độ khó</option>
+                <option value="basic">Cơ bản</option>
+                <option value="intermediate">Trung bình</option>
+                <option value="advanced">Nâng cao</option>
+              </select>
+
+              <label for="type-filter" class="sr-only">Loại học liệu</label>
+              <select id="type-filter" class="min-h-[44px] px-3 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                <option value="all">Tất cả định dạng</option>
+                <option value="lesson">Bài học tương tác</option>
+                <option value="simulation">Mô phỏng</option>
+                <option value="lab">Thí nghiệm</option>
+              </select>
+
+              <button id="toggle-empty-demo" type="button" class="min-h-[44px] px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container cursor-pointer">
+                Xem trạng thái trống
+              </button>
+            </div>
+          </div>
+
+          <!-- Subject Category Tabs -->
+          <div role="tablist" aria-label="Lọc theo môn học" class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <button role="tab" aria-selected="true" class="min-h-[40px] px-4 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md cursor-pointer">Tất cả (8)</button>
+            <button role="tab" aria-selected="false" class="min-h-[40px] px-4 py-1.5 rounded-full bg-chemistry-container text-on-chemistry-container font-label text-label-md cursor-pointer">Hóa học (3)</button>
+            <button role="tab" aria-selected="false" class="min-h-[40px] px-4 py-1.5 rounded-full bg-physics-container text-on-physics-container font-label text-label-md cursor-pointer">Vật lý (2)</button>
+            <button role="tab" aria-selected="false" class="min-h-[40px] px-4 py-1.5 rounded-full bg-biology-container text-on-biology-container font-label text-label-md cursor-pointer">Sinh học (2)</button>
+            <button role="tab" aria-selected="false" class="min-h-[40px] px-4 py-1.5 rounded-full bg-mathematics-container text-on-mathematics-container font-label text-label-md cursor-pointer">Toán học (1)</button>
+          </div>
+        </section>
+
+        <!-- Topic Cards Grid -->
+        <section id="topics-grid" aria-label="Danh sách chủ đề" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Card 1: Available Lesson -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface rounded-md border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-chemistry-container text-on-chemistry-container font-label text-label-sm">Hóa học · Bài học</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-biology-container text-on-biology-container font-label text-label-sm">Khả dụng</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Cấu trúc nguyên tử &amp; Lớp vỏ Electron</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Mục tiêu: Phân biệt hạt nhân (proton, neutron), xác định số hiệu nguyên tử và cấu hình lớp vỏ electron.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cơ bản · 12 phút</span>
+              <a href="#lesson-atomic" class="inline-flex items-center gap-1 font-label text-label-lg text-light-secondary dark:text-dark-secondary hover:underline">
+                <span>Học ngay</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 2: Available Simulation -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface rounded-md border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-physics-container text-on-physics-container font-label text-label-sm">Vật lý · Mô phỏng</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-biology-container text-on-biology-container font-label text-label-sm">Khả dụng</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Chuyển động Ném xiên (Projectile Motion)</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Mục tiêu: Khảo sát ảnh hưởng của góc ném và vận tốc ban đầu đến tầm xa và độ cao cực đại.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Trung bình · 10 phút</span>
+              <a href="#sim-projectile" class="inline-flex items-center gap-1 font-label text-label-lg text-light-secondary dark:text-dark-secondary hover:underline">
+                <span>Chạy mô phỏng</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 3: Available Lesson + Model -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface rounded-md border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-mathematics-container text-on-mathematics-container font-label text-label-sm">Toán học · Bài học</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-biology-container text-on-biology-container font-label text-label-sm">Khả dụng</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Phân số và Tỉ lệ trong Thực tế</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Mục tiêu: So sánh phân số tương đương và tính tỉ lệ pha chế dung dịch theo phần trăm.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cơ bản · 8 phút</span>
+              <a href="#lesson-fractions" class="inline-flex items-center gap-1 font-label text-label-lg text-light-secondary dark:text-dark-secondary hover:underline">
+                <span>Học ngay</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 4: Available Lab -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface rounded-md border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-chemistry-container text-on-chemistry-container font-label text-label-sm">Hóa học · Phòng Lab</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-biology-container text-on-biology-container font-label text-label-sm">Khả dụng</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Phản ứng Axit – Bazơ &amp; Chỉ thị pH</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Mục tiêu: Quan sát sự đổi màu chất chỉ thị và trung hòa axit yếu trong phòng thí nghiệm ảo.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Trung bình · 15 phút</span>
+              <a href="#chem-lab" class="inline-flex items-center gap-1 font-label text-label-lg text-light-secondary dark:text-dark-secondary hover:underline">
+                <span>Mở phòng Lab</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 5: Available Biology Sim -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface rounded-md border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-biology-container text-on-biology-container font-label text-label-sm">Sinh học · Mô phỏng</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-biology-container text-on-biology-container font-label text-label-sm">Khả dụng</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Quang hợp &amp; Trao đổi khí CO₂ / O₂</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Mục tiêu: Theo dõi tốc độ tạo O₂ theo cường độ ánh sáng và nồng độ CO₂ trong mô hình giáo dục.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cơ bản · 10 phút</span>
+              <a href="#sim-bio" class="inline-flex items-center gap-1 font-label text-label-lg text-light-secondary dark:text-dark-secondary hover:underline">
+                <span>Chạy mô phỏng</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 6: Coming Soon -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-md border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-physics-container text-on-physics-container font-label text-label-sm">Vật lý · Bài học</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-mathematics-container text-on-mathematics-container font-label text-label-sm">Sắp ra mắt</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Mạch điện một chiều &amp; Định luật Ohm</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Mục tiêu: Lắp mạch nối tiếp, song song và đo hiệu điện thế qua các điện trở.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Đang biên soạn nội dung</span>
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Chưa mở</span>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Empty Results State (Toggleable) -->
+        <section id="empty-state" hidden aria-label="Không tìm thấy chủ đề" class="bg-light-surface dark:bg-dark-surface rounded-md border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">search_off</span>
+          </span>
+          <div class="flex flex-col gap-1 max-w-md">
+            <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Không tìm thấy chủ đề phù hợp</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Thử thay đổi từ khóa tìm kiếm hoặc đặt lại bộ lọc môn học và độ khó để xem toàn bộ học liệu khả dụng.
+            </p>
+          </div>
+          <button id="reset-filters-btn" type="button" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg cursor-pointer">
+            Đặt lại bộ lọc
+          </button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var toggleEmpty = document.getElementById('toggle-empty-demo');
+      var resetBtn = document.getElementById('reset-filters-btn');
+      var grid = document.getElementById('topics-grid');
+      var empty = document.getElementById('empty-state');
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () { html.classList.toggle('dark'); });
+      }
+      if (toggleEmpty && grid && empty) {
+        toggleEmpty.addEventListener('click', function () {
+          var isEmpty = !empty.hasAttribute('hidden');
+          if (isEmpty) {
+            empty.setAttribute('hidden', '');
+            grid.removeAttribute('hidden');
+            toggleEmpty.textContent = 'Xem trạng thái trống';
+          } else {
+            grid.setAttribute('hidden', '');
+            empty.removeAttribute('hidden');
+            toggleEmpty.textContent = 'Xem danh sách';
+          }
+        });
+      }
+      if (resetBtn && grid && empty) {
+        resetBtn.addEventListener('click', function () {
+          empty.setAttribute('hidden', '');
+          grid.removeAttribute('hidden');
+          if (toggleEmpty) toggleEmpty.textContent = 'Xem trạng thái trống';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
