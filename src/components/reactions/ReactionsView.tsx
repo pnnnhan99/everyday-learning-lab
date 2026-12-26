@@ -39,7 +39,7 @@ function ReactionCard({ reaction, names }: { reaction: Reaction; names: Record<s
         : dictionary.reactions.notReviewed;
 
   return (
-    <article className="flex flex-col rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
+    <article className="flex flex-col rounded-xl bg-surface border border-zinc-200 border-l-4 border-l-teal-600 p-5 dark:border-zinc-800">
       <div className="flex items-start justify-between gap-3">
         <p className="text-xs font-semibold tracking-wide text-zinc-500 uppercase">
           <Link href={`/elements?q=${encodeURIComponent(reaction.element1Id)}`} className="hover:text-blue-600">
@@ -194,7 +194,7 @@ export default function ReactionsView({
             </Link>
           </div>
         ) : (
-          <div className="grid gap-3 lg:grid-cols-2">
+          <div className="grid gap-5 lg:grid-cols-2">
             {visible.map((raw) => (
               <ReactionCard
                 key={`${raw.element1Id}-${raw.element2Id}`}

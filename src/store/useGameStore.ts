@@ -22,6 +22,7 @@ interface GameState {
   clearWorkspace: () => void;
   restoreWorkspace: (elementIds: string[]) => void;
   triggerReaction: (element1Id: string, element2Id: string) => void;
+  startMix: () => void;
   finishMerge: () => void;
 }
 
@@ -72,6 +73,11 @@ export const useGameStore = create<GameState>((set, get) => ({
 
   triggerReaction: (element1Id, element2Id) =>
     set({ activeReaction: findReaction(element1Id, element2Id) ?? null }),
+
+  startMix: () => {
+    const { workspace, status } = get();
+    if (workspace.length === WORKSPACE_CAPACITY && status === 'idle') set({status:'merging'});
+  },
 
   finishMerge: () => {
     const { workspace, triggerReaction } = get();

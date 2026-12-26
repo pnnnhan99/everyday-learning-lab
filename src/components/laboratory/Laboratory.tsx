@@ -15,13 +15,17 @@ import { useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 import { useGameStore } from '../../store/useGameStore';
-import { useDictionary } from '@/i18n/useDictionary';
+import FavoriteButton from '../lab/FavoriteButton';
+import {localizeElement} from '@/i18n/catalog';
+import { useLocale,useDictionary } from '@/i18n/useDictionary';
 import type { Element } from '../../types/game';
 import DraggableElement, { ElementCard } from './DraggableElement';
 import WorkspaceDropzone from './WorkspaceDropzone';
 
 export default function Laboratory() {
   const dictionary = useDictionary();
+  const locale=useLocale();
+  const restore=useGameStore(s=>s.restoreWorkspace);
   const inventory = useGameStore((state) => state.inventory);
   const workspaceIds = useGameStore(
     useShallow((state) => state.workspace.map((element) => element.id)),
@@ -51,35 +55,41 @@ export default function Laboratory() {
   const shelfElements = inventory.filter((element) => !workspaceIds.includes(element.id));
 
   return (
-    <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
-      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-10 px-6 py-12">
-        <header className="space-y-2 text-center">
-          <p className="text-[11px] font-semibold tracking-[0.3em] text-sky-300/70 uppercase">
+    <DndContext id="chemistry-lab" sensors={sensors} onDragCancel={()=>setActiveElement(null)} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
+      <div className="mx-auto grid w-full max-w-7xl gap-5 p-4 xl:grid-cols-[26rem_1fr] sm:p-6">
+        <header className="space-y-2 xl:col-span-2">
+          <p className="text-[11px] font-semibold tracking-[0.3em] text-sky-800 dark:text-sky-300 uppercase">
             {dictionary.chemistryLab.eyebrow}
           </p>
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {dictionary.chemistryLab.title}
           </h1>
-          <p className="text-sm text-white/55">
+          <p className="text-sm text-muted">
             {dictionary.chemistryLab.intro}
           </p>
         </header>
 
-        <section className="rounded-3xl border border-white/10 bg-white/5 p-6">
-          <h2 className="mb-4 text-[11px] font-medium tracking-widest text-white/40 uppercase">
+        <section className="rounded-2xl border border-line bg-surface p-4 min-w-0">
+          <h2 className="mb-4 text-[11px] font-medium tracking-widest text-muted uppercase">
             {dictionary.chemistryLab.supply}
           </h2>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex gap-3 overflow-auto pb-3 xl:grid xl:grid-cols-2 xl:max-h-[65vh]">
             <AnimatePresence initial={false}>
               {shelfElements.map((element) => (
-                <DraggableElement key={element.id} element={element} />
+                <div key={element.id} className="flex shrink-0 flex-col justify-between gap-2 w-40">
+                  <DraggableElement element={element} />
+                  <div className="flex gap-1">
+                    <button disabled={workspaceIds.length>=2} aria-label={`${locale==='vi'?'Chọn':'Select'} ${localizeElement(element,locale).name}`} className="min-h-11 flex-1 rounded-lg bg-blue-600 text-white disabled:opacity-50" onClick={()=>restore([...workspaceIds,element.id])}>{locale==='vi'?'Chọn':'Select'}</button>
+                    <FavoriteButton id={element.id} name={localizeElement(element,locale).name}/>
+                  </div>
+                </div>
               ))}
             </AnimatePresence>
           </div>
         </section>
 
         <WorkspaceDropzone />
-      </main>
+      </div>
 
       <DragOverlay dropAnimation={{ duration: 220, easing: 'ease-out' }}>
         {activeElement ? <ElementCard element={activeElement} /> : null}

@@ -115,7 +115,7 @@ export const ChallengeDetail: React.FC<{ challenge: Challenge }> = ({ challenge:
                 {metadata && (
                   <div className="mt-3 space-y-3">
                     <SimulationInputs
-                      tone="dark"
+                      tone="light"
                       metadata={metadata}
                       values={inputs[id] ?? metadata.defaults ?? {}}
                       onChange={(key, value) => updateInput(id, key, value)}
@@ -130,7 +130,7 @@ export const ChallengeDetail: React.FC<{ challenge: Challenge }> = ({ challenge:
                     </button>
                     {errors[id] && <p role="alert" className="text-sm text-red-800 dark:text-red-300">{errors[id]}</p>}
                     {results[id] !== undefined && (
-                      <SimulationResult result={results[id]} metadata={metadata} tone="dark" />
+                      <SimulationResult result={results[id]} metadata={metadata} tone="light" />
                     )}
                   </div>
                 )}

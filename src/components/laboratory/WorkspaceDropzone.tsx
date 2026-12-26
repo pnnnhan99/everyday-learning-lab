@@ -1,5 +1,7 @@
 'use client';
 
+import * as Dialog from '@radix-ui/react-dialog';
+import {useLabStore} from '@/store/labStore';
 import { useDroppable } from '@dnd-kit/core';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect } from 'react';
@@ -21,6 +23,9 @@ const EFFECT_STYLES: Record<EffectType, { accent: string; halo: string }> = {
 export default function WorkspaceDropzone() {
   const dictionary = useDictionary();
   const locale = useLocale();
+  const remove=useGameStore(s=>s.removeFromWorkspace);
+  const mix=useGameStore(s=>s.startMix);
+  const history=useLabStore(s=>s.history);
   const workspace = useGameStore((state) => state.workspace);
   const activeReaction = useGameStore((state) => state.activeReaction);
   const status = useGameStore((state) => state.status);
@@ -43,17 +48,6 @@ export default function WorkspaceDropzone() {
     return () => clearTimeout(timer);
   }, [noReaction, clearWorkspace]);
 
-  useEffect(() => {
-    if (status !== 'result') return;
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') clearWorkspace();
-    }
-
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [status, clearWorkspace]);
-
   const isMerging = status === 'merging';
   const reaction = activeReaction ? localizeReaction(activeReaction, locale) : null;
   const effect = activeReaction ? EFFECT_STYLES[activeReaction.effectType] : null;
@@ -64,28 +58,28 @@ export default function WorkspaceDropzone() {
     : '';
 
   return (
-    <section className="flex flex-col items-center gap-4">
+    <section className="flex min-w-0 flex-col items-center gap-4">
       <aside
         role="note"
-        className="w-full max-w-2xl rounded-xl border border-amber-300/30 bg-amber-300/10 px-4 py-3 text-sm text-amber-100"
+        className="w-full max-w-2xl rounded-xl border border-amber-300/30 bg-amber-300/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-300"
       >
         {dictionary.labBench.safetyNotice}
       </aside>
       <div
         ref={setNodeRef}
         data-testid="lab-bench"
-        className={`relative flex min-h-64 w-full max-w-2xl flex-wrap items-center justify-center gap-6 rounded-3xl border-2 border-dashed p-8 transition-colors ${
+        className={`relative flex min-h-64 w-full max-w-2xl flex-wrap items-center justify-center gap-3 overflow-hidden rounded-2xl border-2 border-dashed px-2 py-12 transition-colors ${
           isOver
             ? 'border-sky-300/70 bg-sky-400/10'
-            : 'border-white/15 bg-white/5 hover:border-white/25'
+            : 'border-line bg-surface hover:border-line'
         }`}
       >
-        <span className="pointer-events-none absolute inset-x-0 top-4 text-center text-[11px] font-medium tracking-widest text-white/40 uppercase">
+        <span className="pointer-events-none absolute inset-x-0 top-4 text-center text-[11px] font-medium tracking-widest text-muted uppercase">
           {dictionary.labBench.bench}
         </span>
 
         {workspace.length === 0 ? (
-          <p className="text-center text-sm text-white/50">{dictionary.labBench.dragTwo}</p>
+          <p className="text-center text-sm text-muted">{dictionary.labBench.dragTwo}</p>
         ) : null}
 
         {workspace.map((element, index) => {
@@ -101,7 +95,7 @@ export default function WorkspaceDropzone() {
               }
               transition={{ duration: MERGE_DURATION_MS / 1000, ease: 'easeInOut' }}
             >
-              <DraggableElement element={element} onRemove={clearWorkspace} />
+              <DraggableElement element={element} onRemove={remove} />
             </motion.div>
           );
         })}
@@ -116,12 +110,14 @@ export default function WorkspaceDropzone() {
         ) : null}
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <button className="min-h-11 rounded-lg bg-blue-600 px-5 text-white disabled:opacity-50" disabled={workspace.length!==2||status!=='idle'} onClick={mix}>{locale==='vi'?'Trộn':'Mix'}</button>
+        <button className="min-h-11 text-interactive" disabled={!history.length||status!=='idle'} onClick={()=>{useLabStore.getState().undo();useGameStore.getState().restoreWorkspace(history[0].elementIds)}}>{dictionary.profile.undoLastMix}</button>
         <button
           type="button"
           onClick={clearWorkspace}
           disabled={workspace.length === 0}
-          className="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-medium text-white/70 transition enabled:hover:bg-white/10 disabled:opacity-40"
+          className="rounded-lg border border-line px-3 py-1.5 text-xs font-medium text-foreground transition enabled:hover:bg-raised disabled:opacity-40"
         >
           {dictionary.labBench.clear}
         </button>
@@ -131,7 +127,7 @@ export default function WorkspaceDropzone() {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              className="text-xs text-white/60"
+              role="status" className="text-xs text-muted"
             >
               {dictionary.labBench.noOutcome}
             </motion.span>
@@ -139,26 +135,23 @@ export default function WorkspaceDropzone() {
         </AnimatePresence>
       </div>
 
-      <AnimatePresence>
-        {status === 'result' && activeReaction && reaction && effect ? (
-          <motion.div
-            key={reaction.resultTitle}
-            role="dialog"
+      {history.length>0&&<details className="w-full max-w-2xl rounded-xl border border-line bg-surface p-4">
+        <summary className="cursor-pointer">{locale==='vi'?'Lịch sử':'History'} ({history.length})</summary>
+        {history.map((item,index)=><p className="mt-2 text-sm" key={index}>{item.reaction ? localizeReaction(item.reaction,locale).resultTitle : dictionary.labBench.noOutcome}</p>)}
+      </details>}
+      {status === 'result' && activeReaction && reaction && effect ? (
+        <Dialog.Root open onOpenChange={open=>{if(!open)clearWorkspace()}}>
+          <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-40 bg-black/50"/>
+          <Dialog.Content aria-describedby={undefined}
             data-testid="reaction-dialog"
-            aria-modal="true"
-            aria-labelledby="reaction-result-title"
-            initial={{ opacity: 0, scale: 0.86, y: 24 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.92, y: 16 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-            className={`w-full max-w-lg rounded-3xl border border-white/15 bg-zinc-900/90 p-6 shadow-2xl backdrop-blur-xl ${effect.halo}`}
-          >
+            className="fixed left-1/2 top-1/2 z-50 max-h-[90dvh] w-[94vw] max-w-lg -translate-1/2 overflow-auto rounded-2xl bg-surface p-5 shadow-xl">
             <div className={`h-1.5 w-24 rounded-full bg-linear-to-r ${effect.accent}`} />
 
             <div className="mt-4 flex items-center justify-between gap-3">
-              <h2 id="reaction-result-title" className="text-xl font-bold tracking-tight text-white">
+              <Dialog.Title className="text-xl font-bold tracking-tight text-foreground">
                 {reaction.resultTitle}
-              </h2>
+              </Dialog.Title>
               <span
                 className={`rounded-full bg-linear-to-r ${effect.accent} px-3 py-1 text-[11px] font-semibold tracking-wide text-zinc-950 uppercase`}
               >
@@ -166,22 +159,22 @@ export default function WorkspaceDropzone() {
               </span>
             </div>
 
-            <div className="mt-3 space-y-3 text-sm leading-relaxed text-white/75">
+            <div className="mt-3 space-y-3 text-sm leading-relaxed text-foreground">
               <p>
-                <strong className="text-white">{dictionary.labBench.modeledOutcome}: </strong>
+                <strong className="text-foreground">{dictionary.labBench.modeledOutcome}: </strong>
                 {reaction.observation}
               </p>
               <p>
-                <strong className="text-white">{dictionary.labBench.explanation}: </strong>
+                <strong className="text-foreground">{dictionary.labBench.explanation}: </strong>
                 {reaction.explanation}
               </p>
             </div>
 
-            <p className="mt-3 rounded-lg border border-rose-300/20 bg-rose-300/10 p-3 text-sm text-rose-100">
+            <p className="mt-3 rounded-lg border border-rose-300/20 bg-rose-300/10 p-3 text-sm text-rose-800 dark:text-rose-300">
               {reaction.safetyGuidance}
             </p>
 
-            <div className="mt-4 space-y-2 text-xs text-white/60">
+            <div className="mt-4 space-y-2 text-xs text-muted">
               <p>
                 {dictionary.common.reviewStatus}:{' '}
                 {activeReaction.reviewStatus === 'hazard-reviewed'
@@ -189,7 +182,7 @@ export default function WorkspaceDropzone() {
                   : dictionary.labBench.reviewedScience}
               </p>
               <p>{dictionary.labBench.assumptions}: {reaction.assumptions.join(' ')}</p>
-              <p className="font-medium text-white/75">{dictionary.labBench.references}</p>
+              <p className="font-medium text-foreground">{dictionary.labBench.references}</p>
               <ul className="list-inside list-disc space-y-1">
                 {activeReaction.references.map((reference) => (
                   <li key={reference.url}>
@@ -197,7 +190,7 @@ export default function WorkspaceDropzone() {
                       href={reference.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="underline decoration-white/40 underline-offset-2 hover:text-white"
+                      className="underline decoration-white/40 underline-offset-2 hover:text-foreground"
                     >
                       {reference.title} — {reference.publisher}
                     </a>
@@ -210,13 +203,12 @@ export default function WorkspaceDropzone() {
               type="button"
               autoFocus
               onClick={clearWorkspace}
-              className="mt-5 w-full rounded-xl bg-white/10 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
+              className="mt-5 w-full rounded-xl bg-surface py-2.5 text-sm font-semibold text-foreground transition hover:bg-raised focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
             >
               {dictionary.labBench.backToBench}
             </button>
-          </motion.div>
+          </Dialog.Content></Dialog.Portal></Dialog.Root>
         ) : null}
-      </AnimatePresence>
     </section>
   );
 }

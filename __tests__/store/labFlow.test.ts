@@ -23,6 +23,20 @@ beforeEach(() => {
 });
 
 describe('representative lab flow', () => {
+  it('waits for an explicit mix when selecting substances without dragging', () => {
+    const { restoreWorkspace, startMix, finishMerge } = useGameStore.getState();
+    restoreWorkspace(['lemon']);
+    startMix();
+    expect(useGameStore.getState().status).toBe('idle');
+    restoreWorkspace(['lemon', 'baking-soda']);
+    expect(useGameStore.getState().status).toBe('idle');
+    startMix();
+    expect(useGameStore.getState().status).toBe('merging');
+    finishMerge();
+    expect(useGameStore.getState().status).toBe('result');
+    expect(useLabStore.getState().history).toHaveLength(1);
+  });
+
   it('places two elements, merges them, records history, and restores the pair on undo', () => {
     const { moveToWorkspace, finishMerge } = useGameStore.getState();
 

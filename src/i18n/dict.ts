@@ -256,7 +256,7 @@ const en = {
     savedAt: 'Saved',
   },
   chemistryLab: {
-    eyebrow: 'Everyday Science',
+    eyebrow: 'Everyday Learning Lab',
     title: 'Mix it up in the lab',
     intro: 'Explore simplified models of how selected substances can interact.',
     supply: 'Supply Cabinet',
@@ -788,7 +788,7 @@ const vi: Dictionary = {
     savedAt: 'Đã lưu',
   },
   chemistryLab: {
-    eyebrow: 'Everyday Science',
+    eyebrow: 'Everyday Learning Lab',
     title: 'Pha trộn trong phòng thí nghiệm',
     intro: 'Khám phá mô hình đơn giản về cách một số chất có thể tương tác.',
     supply: 'Tủ chất',

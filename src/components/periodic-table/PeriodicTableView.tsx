@@ -56,7 +56,7 @@ export default function PeriodicTableView() {
           <p className="max-w-4xl text-sm leading-6 text-zinc-600 dark:text-zinc-300">{t.intro}</p>
         </header>
 
-        <section aria-label={t.filtersLabel} className="space-y-3">
+        <section aria-label={t.filtersLabel} className="rounded-xl border border-line bg-surface p-4 space-y-3">
           <PeriodicTableSearch
             value={filters.query}
             onChange={(query) => setFilters((current) => ({ ...current, query }))}

@@ -31,3 +31,5 @@ UI-0 baseline ae3c571. Lint and TypeScript had no diagnostics. 305 tests and val
 UI-A. Theme bootstrap, local preferences, font subsets, drawer, rail and bottom navigation. Browser acceptance tracked below.
 
 UI-B. Domain accents and local illustration, Explore search and chemistry links, lesson navigation and assessment surfaces. Recommendations remain catalog-driven.
+
+UI-C. Bench selection stages substances for Mix. Drag retains automatic mixing. Separate catalog cards, horizontally scrolling scientific grid and modal results.

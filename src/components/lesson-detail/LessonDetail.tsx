@@ -143,7 +143,7 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
 
               return (
                 <div key={app.id} className="rounded-lg border border-line bg-surface p-4">
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
                       <h4 className="text-base font-medium text-foreground">{app.title}</h4>
                       <p className="text-sm text-muted">{app.description}</p>
@@ -158,7 +158,7 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
                       <SimulationInputs
                         metadata={metadata}
                         values={current}
-                        tone="dark"
+                        tone="light"
                         onChange={(key, value) => updateInput(app.resourceId, key, value)}
                       />
 
@@ -174,7 +174,7 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
                       {error && <p role="alert" className="text-sm text-red-800 dark:text-red-300">{error}</p>}
 
                       {result !== undefined && (
-                        <SimulationResult result={result} metadata={metadata} tone="dark" />
+                        <SimulationResult result={result} metadata={metadata} tone="light" />
                       )}
 
                       <button

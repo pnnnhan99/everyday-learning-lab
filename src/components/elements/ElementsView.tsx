@@ -101,12 +101,12 @@ export default function ElementsView({
             </Link>
           </div>
         ) : (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((raw) => {
               const el = localizeElement(raw, locale);
               const Icon = elementTypeIcon[el.type] ?? elementTypeIcon.chemical;
               return (
-                <article key={el.id} className="flex flex-col rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
+                <article key={el.id} className="flex flex-col rounded-xl bg-surface border border-zinc-200 border-l-4 border-l-teal-600 p-5 dark:border-zinc-800">
                   <div className="flex items-start gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800">
                       <Icon size={20} aria-hidden />
