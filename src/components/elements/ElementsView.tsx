@@ -45,6 +45,7 @@ export default function ElementsView({
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6">
+      <h1 className="mb-4 text-3xl font-bold">{dictionary.pages.elements.title}</h1>
       <div className="flex flex-col gap-4">
         <form method="GET" action="/elements" className="flex flex-wrap items-center gap-2">
           <label className="relative flex-1 basis-64">

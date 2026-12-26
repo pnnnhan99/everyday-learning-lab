@@ -50,7 +50,7 @@ export default function Sidebar() {
             >
               <Icon size={18} aria-hidden />
               {!compact && <span>{label}</span>}
-              
+
             </Link>
           );
         })}

@@ -1,4 +1,5 @@
 'use client';
+import ConfirmAction from '../layout/ConfirmAction';
 
 import { useCallback, useState, useSyncExternalStore } from 'react';
 import { Save, Trash2 } from 'lucide-react';
@@ -191,13 +192,13 @@ export default function RunComparison({ simulationId, inputs, scalars }: RunComp
           <Save size={14} /> {dictionary.lab.saveRun}
         </button>
         {runs.length > 0 ? (
-          <button
+          <ConfirmAction title={dictionary.lab.clearSavedRuns} onConfirm={clear}><button
             type="button"
-            onClick={clear}
+
             className="text-sm text-zinc-500 underline-offset-2 hover:text-red-600 hover:underline dark:hover:text-red-400"
           >
             {dictionary.lab.clearSavedRuns}
-          </button>
+          </button></ConfirmAction>
         ) : null}
         <span role="status" className="text-xs text-green-700 dark:text-green-400">
           {announcement}

@@ -35,3 +35,5 @@ UI-B. Domain accents and local illustration, Explore search and chemistry links,
 UI-C. Bench selection stages substances for Mix. Drag retains automatic mixing. Separate catalog cards, horizontally scrolling scientific grid and modal results.
 
 UI-D. Registry filters, localized model summaries, two-column runner, projectile plot from engine samples with independent axes in metres, responsive canvas and scrollable comparisons.
+
+UI-E. Local display settings, Radix confirmations, translated admin controls, offline status and system states. Existing server authorization remains authoritative.
