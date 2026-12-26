@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ChemistryLabPage() {
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="@container flex flex-1 flex-col">
       <Laboratory />
     </div>
   );

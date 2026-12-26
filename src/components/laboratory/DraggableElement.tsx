@@ -18,7 +18,6 @@ export function ElementCard({ element: raw, onRemove }: ElementCardProps) {
   const locale = useLocale();
   const element = localizeElement(raw, locale);
 
-
   return (
     <motion.div
       layout

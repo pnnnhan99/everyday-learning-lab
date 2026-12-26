@@ -1,7 +1,7 @@
 'use client';
 
-import {viLabels} from '@/i18n/simulation';
-import { useLocale,useDictionary } from '@/i18n/useDictionary';
+import { viLabels } from '@/i18n/simulation';
+import { useLocale, useDictionary } from '@/i18n/useDictionary';
 import { formatNumber, humanizeKey } from '@/lib/simRuns';
 import type { SimulationMetadata } from '@/core/simulation/types';
 import { describeResult } from '@/lib/simulationView';
@@ -40,18 +40,41 @@ const styles: Record<
   },
 };
 
-function Trajectory({result, label}:{result:unknown;label:string}) {
- if(!result || typeof result!=='object'|| !('trajectory' in result)||!Array.isArray(result.trajectory)) return null;
- const points=result.trajectory;
- if(points.length<2||!points.every(p=>Number.isFinite(p?.x)&&Number.isFinite(p?.y)))return null;
- const width=Math.max(...points.map(p=>p.x));
- const height=Math.max(...points.map(p=>p.y));
- if(width<=0||height<=0)return null;
- return <svg className="w-full text-interactive my-4 bg-raised rounded-lg font-mono text-xs" viewBox="0 0 480 232" role="img" aria-label={label}>
-   <path d="M55 24V196H452 M55 108H452 M55 24H452" stroke="currentColor" opacity=".35" fill="none"/>
-   <polyline fill="none" stroke="currentColor" strokeWidth="3" points={points.map(p=>`${55+397*p.x/width},${196-172*p.y/height}`).join(' ')}/>
-   <g fill="var(--foreground)"><text x="5" y="19">{formatNumber(height)} m</text><text x="45" y="213">0</text><text x="455" y="215" textAnchor="end">{formatNumber(width)} m</text></g>
- </svg>
+function Trajectory({ result, label }: { result: unknown; label: string }) {
+  if (!result || typeof result !== 'object' || !('trajectory' in result) || !Array.isArray(result.trajectory))
+    return null;
+  const points = result.trajectory;
+  if (points.length < 2 || !points.every((p) => Number.isFinite(p?.x) && Number.isFinite(p?.y))) return null;
+  const width = Math.max(...points.map((p) => p.x));
+  const height = Math.max(...points.map((p) => p.y));
+  if (width <= 0 || height <= 0) return null;
+  return (
+    <svg
+      className="w-full text-interactive my-4 bg-raised rounded-lg font-mono text-xs"
+      viewBox="0 0 480 232"
+      role="img"
+      aria-label={label}
+    >
+      <path d="M55 24V196H452 M55 108H452 M55 24H452" stroke="currentColor" opacity=".35" fill="none" />
+      <polyline
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+        points={points.map((p) => `${55 + (397 * p.x) / width},${196 - (172 * p.y) / height}`).join(' ')}
+      />
+      <g fill="var(--foreground)">
+        <text x="5" y="19">
+          {formatNumber(height)} m
+        </text>
+        <text x="45" y="213">
+          0
+        </text>
+        <text x="455" y="215" textAnchor="end">
+          {formatNumber(width)} m
+        </text>
+      </g>
+    </svg>
+  );
 }
 
 export function SimulationResult({
@@ -65,14 +88,21 @@ export function SimulationResult({
   tone?: Tone;
   testId?: string;
 }) {
-  const locale=useLocale();
+  const locale = useLocale();
   const dictionary = useDictionary();
   const view = describeResult(result, metadata);
   const style = styles[tone];
 
   return (
     <div className={style.card} data-testid={testId} aria-live="polite">
-      {metadata.id==='physics.projectile'&&<Trajectory result={result} label={locale==='vi'?'Quỹ đạo theo khoảng cách và độ cao (m)':'Trajectory by distance and height (m)'}/>}
+      {metadata.id === 'physics.projectile' && (
+        <Trajectory
+          result={result}
+          label={
+            locale === 'vi' ? 'Quỹ đạo theo khoảng cách và độ cao (m)' : 'Trajectory by distance and height (m)'
+          }
+        />
+      )}
       <h4 className="text-[11px] font-medium tracking-widest uppercase text-inherit opacity-60">
         {dictionary.lab.result}
       </h4>
@@ -81,7 +111,7 @@ export function SimulationResult({
         <dl className="mt-3 grid gap-3 sm:grid-cols-3">
           {view.scalars.map((item) => (
             <div key={item.key} className={style.nested}>
-              <dt className={style.label}>{(locale==="vi" && viLabels[item.key]) || humanizeKey(item.key)}</dt>
+              <dt className={style.label}>{(locale === 'vi' && viLabels[item.key]) || humanizeKey(item.key)}</dt>
               <dd className={style.value}>
                 {formatNumber(item.value)}
                 {item.unit ? <span className="ml-1 text-xs font-normal opacity-60">{item.unit}</span> : null}
@@ -96,7 +126,10 @@ export function SimulationResult({
           {view.lists.map((item) => (
             <li key={item.key} className={`${style.nested} text-sm`}>
               <p className={style.muted}>
-                {(locale==="vi" && viLabels[item.key]) || humanizeKey(item.key)} · <span className="font-medium">{item.length} {dictionary.lab.values}</span>
+                {(locale === 'vi' && viLabels[item.key]) || humanizeKey(item.key)} ·{' '}
+                <span className="font-medium">
+                  {item.length} {dictionary.lab.values}
+                </span>
               </p>
               <details className="mt-1">
                 <summary className={style.summary}>{dictionary.lab.preview}</summary>
@@ -111,7 +144,7 @@ export function SimulationResult({
         <div className="mt-3 space-y-2">
           {view.others.map((item) => (
             <div key={item.key} className={`${style.nested} text-sm`}>
-              <p className={style.muted}>{(locale==="vi" && viLabels[item.key]) || humanizeKey(item.key)}</p>
+              <p className={style.muted}>{(locale === 'vi' && viLabels[item.key]) || humanizeKey(item.key)}</p>
               <pre className={style.pre}>{item.value}</pre>
             </div>
           ))}

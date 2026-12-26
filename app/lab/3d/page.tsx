@@ -47,9 +47,22 @@ function modelAltText(model: Lab3DModel, dictionary: Dictionary): string {
   return t.altPlantCell;
 }
 
+// Probe once before mounting Three.js so browsers without WebGL can still read the lesson.
+let webglAvailable: boolean | undefined;
+function supportsWebGL() {
+  if (webglAvailable === undefined) {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    webglAvailable = Boolean(gl);
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+  return webglAvailable;
+}
+const subscribeCapability = () => () => {};
+
 function Lab3DPageInner() {
   const dictionary = useDictionary();
   const t = dictionary.lab3d;
+  const available = useSyncExternalStore(subscribeCapability, supportsWebGL, () => null);
   const searchParams = useSearchParams();
   const initialModel = searchParams.get('model');
   const reducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
@@ -127,7 +140,7 @@ function Lab3DPageInner() {
     <div className="flex-1 p-6">
       <div className="mx-auto max-w-6xl space-y-4">
         <header className="space-y-2">
-          <p className="text-xs font-semibold tracking-[0.24em] text-sky-600 uppercase dark:text-sky-300">
+          <p className="text-xs font-semibold tracking-[0.24em] text-sky-800 uppercase dark:text-sky-300">
             {t.eyebrow}
           </p>
           <h1 className="text-3xl font-bold tracking-tight">{t.title}</h1>
@@ -150,29 +163,42 @@ function Lab3DPageInner() {
                   : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900/40 dark:text-zinc-300 dark:hover:bg-zinc-900'
               }`}
             >
-              <span className="text-xs opacity-60">{item.domain} · </span>{item.label}
+              <span className="text-xs">{item.domain} · </span>
+              {item.label}
             </button>
           ))}
         </div>
 
-        <section aria-label={`${t.sceneLabel}: ${selected.label}`} className="overflow-hidden rounded-2xl border border-zinc-200 bg-slate-950 dark:border-zinc-800">
+        <section
+          aria-label={`${t.sceneLabel}: ${selected.label}`}
+          className="overflow-hidden rounded-2xl border border-zinc-200 bg-slate-950 dark:border-zinc-800"
+        >
           <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 text-white">
-            <p className="text-sm font-medium">{selected.domain}: {selected.label}</p>
+            <p className="text-sm font-medium">
+              {selected.domain}: {selected.label}
+            </p>
             <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase">
               {selected.modelType}
             </span>
           </div>
-          <div className="flex flex-wrap gap-2 border-b border-white/10 px-4 py-3" role="group" aria-label={t.cameraControls}>
-            {([
-              ['rotateLeft', t.rotateLeft, { kind: 'rotate', direction: -1 }],
-              ['rotateRight', t.rotateRight, { kind: 'rotate', direction: 1 }],
-              ['zoomIn', t.zoomIn, { kind: 'zoom', direction: 1 }],
-              ['zoomOut', t.zoomOut, { kind: 'zoom', direction: -1 }],
-              ['resetCamera', t.resetCamera, { kind: 'reset' }],
-            ] as const).map(([key, label, command]) => (
+          <div
+            className="flex flex-wrap gap-2 border-b border-white/10 px-4 py-3"
+            role="group"
+            aria-label={t.cameraControls}
+          >
+            {(
+              [
+                ['rotateLeft', t.rotateLeft, { kind: 'rotate', direction: -1 }],
+                ['rotateRight', t.rotateRight, { kind: 'rotate', direction: 1 }],
+                ['zoomIn', t.zoomIn, { kind: 'zoom', direction: 1 }],
+                ['zoomOut', t.zoomOut, { kind: 'zoom', direction: -1 }],
+                ['resetCamera', t.resetCamera, { kind: 'reset' }],
+              ] as const
+            ).map(([key, label, command]) => (
               <button
                 key={key}
                 type="button"
+                disabled={!available}
                 onClick={() => sendCameraCommand(command)}
                 className="min-h-11 rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-xs font-medium text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 sm:text-sm"
               >
@@ -180,14 +206,21 @@ function Lab3DPageInner() {
               </button>
             ))}
           </div>
-          <div className="flex flex-wrap items-center gap-2 border-b border-white/10 px-4 py-3" role="group" aria-label={t.quality}>
-            {([
-              ['standard', t.qualityStandard],
-              ['low', t.qualityLow],
-            ] as const).map(([value, label]) => (
+          <div
+            className="flex flex-wrap items-center gap-2 border-b border-white/10 px-4 py-3"
+            role="group"
+            aria-label={t.quality}
+          >
+            {(
+              [
+                ['standard', t.qualityStandard],
+                ['low', t.qualityLow],
+              ] as const
+            ).map(([value, label]) => (
               <button
                 key={value}
                 type="button"
+                disabled={!available}
                 aria-pressed={quality === value}
                 onClick={() => setQuality(value)}
                 className={`min-h-11 rounded-lg border px-3 py-2 text-xs font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 sm:text-sm ${
@@ -204,20 +237,33 @@ function Lab3DPageInner() {
           <p id={sceneAltTextId} className="sr-only">
             {modelAltText(model, dictionary)}
           </p>
-          <div className="h-[clamp(18rem,52dvh,36rem)] w-full" role="img" aria-describedby={sceneAltTextId}>
-            <SceneErrorBoundary>
-              <Scene
-                key={model}
-                model={model}
-                reducedMotion={reducedMotion}
-                trajectory={projectile?.trajectory ?? []}
-                sunlight={sunlight}
-                labels={{ launch: t.launch, nucleus: t.nucleus, vacuole: t.vacuole }}
-                fallbackText={t.webglUnavailable}
-                cameraCommand={cameraCommand}
-                quality={quality}
-              />
-            </SceneErrorBoundary>
+          <div
+            className="h-[clamp(18rem,52dvh,36rem)] w-full"
+            role="group"
+            aria-label={selected.label}
+            aria-describedby={sceneAltTextId}
+          >
+            {available === null ? (
+              <SceneLoading />
+            ) : !available ? (
+              <div className="grid h-full place-items-center p-6 text-center text-white" role="status">
+                {t.webglUnavailable}
+              </div>
+            ) : (
+              <SceneErrorBoundary message={dictionary.app.errorFallback} retry={dictionary.app.retry}>
+                <Scene
+                  key={model}
+                  model={model}
+                  reducedMotion={reducedMotion}
+                  trajectory={projectile?.trajectory ?? []}
+                  sunlight={sunlight}
+                  labels={{ launch: t.launch, nucleus: t.nucleus, vacuole: t.vacuole }}
+                  fallbackText={t.webglUnavailable}
+                  cameraCommand={cameraCommand}
+                  quality={quality}
+                />
+              </SceneErrorBoundary>
+            )}
           </div>
           <p className="border-t border-white/10 px-4 py-3 text-xs text-white/60">
             <span aria-hidden="true">
@@ -238,9 +284,24 @@ function Lab3DPageInner() {
             <article className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
               <h2 className="font-semibold">{t.elementKey}</h2>
               <ul className="mt-3 space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
-                <li className="flex items-center gap-3"><span aria-hidden="true" className="h-4 w-4 rounded-full bg-red-500" /><span><strong>{t.oxygenAtom}</strong> — {t.oxygenNote}</span></li>
-                <li className="flex items-center gap-3"><span aria-hidden="true" className="h-4 w-4 rounded-full border border-slate-300 bg-slate-50" /><span><strong>{t.hydrogenAtom}</strong> — {t.hydrogenNote}</span></li>
-                <li className="flex items-center gap-3"><span aria-hidden="true" className="h-1 w-5 rounded bg-slate-300" /><span><strong>{t.bonds}</strong> — {t.bondsNote}</span></li>
+                <li className="flex items-center gap-3">
+                  <span aria-hidden="true" className="h-4 w-4 rounded-full bg-red-500" />
+                  <span>
+                    <strong>{t.oxygenAtom}</strong> — {t.oxygenNote}
+                  </span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span aria-hidden="true" className="h-4 w-4 rounded-full border border-slate-300 bg-slate-50" />
+                  <span>
+                    <strong>{t.hydrogenAtom}</strong> — {t.hydrogenNote}
+                  </span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span aria-hidden="true" className="h-1 w-5 rounded bg-slate-300" />
+                  <span>
+                    <strong>{t.bonds}</strong> — {t.bondsNote}
+                  </span>
+                </li>
               </ul>
             </article>
             <aside className="sm:col-span-2 rounded-xl border border-amber-300/50 bg-amber-50 p-4 text-sm leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
@@ -257,23 +318,63 @@ function Lab3DPageInner() {
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="space-y-2 text-sm">
-                <span className="flex justify-between"><span>{t.launchSpeed}</span><strong>{speed} m/s</strong></span>
-                <input className="w-full accent-sky-500" type="range" min="5" max="30" step="1" value={speed} onChange={(event) => setSpeed(Number(event.target.value))} />
+                <span className="flex justify-between">
+                  <span>{t.launchSpeed}</span>
+                  <strong>{speed} m/s</strong>
+                </span>
+                <input
+                  className="w-full accent-sky-500"
+                  type="range"
+                  min="5"
+                  max="30"
+                  step="1"
+                  value={speed}
+                  onChange={(event) => setSpeed(Number(event.target.value))}
+                />
               </label>
               <label className="space-y-2 text-sm">
-                <span className="flex justify-between"><span>{t.launchAngle}</span><strong>{angle}°</strong></span>
-                <input className="w-full accent-sky-500" type="range" min="15" max="75" step="1" value={angle} onChange={(event) => setAngle(Number(event.target.value))} />
+                <span className="flex justify-between">
+                  <span>{t.launchAngle}</span>
+                  <strong>{angle}°</strong>
+                </span>
+                <input
+                  className="w-full accent-sky-500"
+                  type="range"
+                  min="15"
+                  max="75"
+                  step="1"
+                  value={angle}
+                  onChange={(event) => setAngle(Number(event.target.value))}
+                />
               </label>
             </div>
             {projectileError ? (
-              <p role="alert" className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/50 dark:text-red-200">
+              <p
+                role="alert"
+                className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/50 dark:text-red-200"
+              >
                 {projectileError} {t.tryDifferent}
               </p>
             ) : (
               <div aria-live="polite" className="grid grid-cols-3 gap-3">
-                <div className="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-950/60"><p className="text-xs text-zinc-500">{t.range}</p><p className="mt-1 text-lg font-semibold">{projectile ? `${projectile.range.toFixed(1)} m` : t.calculating}</p></div>
-                <div className="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-950/60"><p className="text-xs text-zinc-500">{t.peakHeight}</p><p className="mt-1 text-lg font-semibold">{projectile ? `${projectile.maxHeight.toFixed(1)} m` : t.calculating}</p></div>
-                <div className="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-950/60"><p className="text-xs text-zinc-500">{t.flightTime}</p><p className="mt-1 text-lg font-semibold">{projectile ? `${projectile.flightTime.toFixed(2)} s` : t.calculating}</p></div>
+                <div className="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-950/60">
+                  <p className="text-xs text-zinc-500">{t.range}</p>
+                  <p className="mt-1 text-lg font-semibold">
+                    {projectile ? `${projectile.range.toFixed(1)} m` : t.calculating}
+                  </p>
+                </div>
+                <div className="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-950/60">
+                  <p className="text-xs text-zinc-500">{t.peakHeight}</p>
+                  <p className="mt-1 text-lg font-semibold">
+                    {projectile ? `${projectile.maxHeight.toFixed(1)} m` : t.calculating}
+                  </p>
+                </div>
+                <div className="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-950/60">
+                  <p className="text-xs text-zinc-500">{t.flightTime}</p>
+                  <p className="mt-1 text-lg font-semibold">
+                    {projectile ? `${projectile.flightTime.toFixed(2)} s` : t.calculating}
+                  </p>
+                </div>
               </div>
             )}
             <p className="text-xs leading-5 text-zinc-500">{t.projectileAssumptions}</p>
@@ -287,18 +388,45 @@ function Lab3DPageInner() {
               <p className="mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-300">{t.plantBody}</p>
             </div>
             <label className="block space-y-2 text-sm">
-              <span className="flex justify-between"><span>{t.sunlight}</span><strong>{Math.round(sunlight * 100)}%</strong></span>
-              <input className="w-full accent-lime-500" type="range" min="0" max="1" step="0.05" value={sunlight} onChange={(event) => setSunlight(Number(event.target.value))} />
+              <span className="flex justify-between">
+                <span>{t.sunlight}</span>
+                <strong>{Math.round(sunlight * 100)}%</strong>
+              </span>
+              <input
+                className="w-full accent-lime-500"
+                type="range"
+                min="0"
+                max="1"
+                step="0.05"
+                value={sunlight}
+                onChange={(event) => setSunlight(Number(event.target.value))}
+              />
             </label>
             {plantError ? (
-              <p role="alert" className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/50 dark:text-red-200">
+              <p
+                role="alert"
+                className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/50 dark:text-red-200"
+              >
                 {plantError} {t.tryDifferentSunlight}
               </p>
             ) : (
               <div aria-live="polite" className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-950/60"><p className="text-xs text-zinc-500">{t.photosynthesisRate}</p><p className="mt-1 text-lg font-semibold">{plant ? plant.photosynthesisRate.toFixed(1) : t.calculating}</p></div>
-                <div className="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-950/60"><p className="text-xs text-zinc-500">{t.respirationRate}</p><p className="mt-1 text-lg font-semibold">{plant ? plant.respirationRate.toFixed(1) : t.calculating}</p></div>
-                <div className="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-950/60"><p className="text-xs text-zinc-500">{t.netRate}</p><p className="mt-1 text-lg font-semibold">{plant ? plant.netRate.toFixed(1) : t.calculating}</p></div>
+                <div className="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-950/60">
+                  <p className="text-xs text-zinc-500">{t.photosynthesisRate}</p>
+                  <p className="mt-1 text-lg font-semibold">
+                    {plant ? plant.photosynthesisRate.toFixed(1) : t.calculating}
+                  </p>
+                </div>
+                <div className="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-950/60">
+                  <p className="text-xs text-zinc-500">{t.respirationRate}</p>
+                  <p className="mt-1 text-lg font-semibold">
+                    {plant ? plant.respirationRate.toFixed(1) : t.calculating}
+                  </p>
+                </div>
+                <div className="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-950/60">
+                  <p className="text-xs text-zinc-500">{t.netRate}</p>
+                  <p className="mt-1 text-lg font-semibold">{plant ? plant.netRate.toFixed(1) : t.calculating}</p>
+                </div>
               </div>
             )}
             <p className="text-xs leading-5 text-zinc-500">{t.plantLimits}</p>

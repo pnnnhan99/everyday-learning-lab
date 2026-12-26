@@ -3,8 +3,8 @@
 import { useId } from 'react';
 
 import type { SimulationMetadata } from '@/core/simulation/types';
-import {viLabels} from '@/i18n/simulation';
-import { useLocale,useDictionary } from '@/i18n/useDictionary';
+import { viLabels } from '@/i18n/simulation';
+import { useLocale, useDictionary } from '@/i18n/useDictionary';
 import { humanizeKey } from '@/lib/simRuns';
 import { simulationInputKeys } from '@/lib/simulationView';
 
@@ -41,7 +41,7 @@ export function SimulationInputs({
   onChange: (key: string, value: number) => void;
   tone?: Tone;
 }) {
-  const locale=useLocale();
+  const locale = useLocale();
   const dictionary = useDictionary();
   const groupId = useId();
   const keys = simulationInputKeys(metadata);
@@ -52,14 +52,15 @@ export function SimulationInputs({
   }
 
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
+    <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))]">
       {keys.map((key) => {
         const range = ranges[key];
         const id = `${groupId}-${key}`;
         return (
           <label key={key} htmlFor={id} className={labelClass[tone]}>
             <span>
-              {(locale==="vi" && viLabels[key]) || humanizeKey(key)} {metadata.units?.[key] ? `(${metadata.units[key]})` : ''}
+              {(locale === 'vi' && viLabels[key]) || humanizeKey(key)}{' '}
+              {metadata.units?.[key] ? `(${metadata.units[key]})` : ''}
             </span>
             <input
               id={id}
@@ -71,7 +72,11 @@ export function SimulationInputs({
               value={Number.isFinite(values[key]) ? values[key] : ''}
               onChange={(event) => onChange(key, event.target.valueAsNumber)}
             />
-            {range ? <span className={rangeClass[tone]}>{range.min} – {range.max}</span> : null}
+            {range ? (
+              <span className={rangeClass[tone]}>
+                {range.min} – {range.max}
+              </span>
+            ) : null}
           </label>
         );
       })}

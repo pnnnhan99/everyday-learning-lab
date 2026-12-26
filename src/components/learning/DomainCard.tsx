@@ -42,15 +42,20 @@ export default function DomainCard({ domain }: { domain: LearningDomain }) {
   const reviewStatus: ReviewStatus | undefined = lesson?.reviewStatus ?? challenge?.reviewStatus;
 
   return (
-    <article data-domain={domain.key} className="subject flex flex-col rounded-xl border border-zinc-200 bg-white p-5 shadow-sm transition hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700">
+    <article
+      data-domain={domain.key}
+      className="subject flex flex-col rounded-xl border border-zinc-200 bg-white p-5 shadow-sm transition hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700"
+    >
       <div className="flex items-center gap-2">
-        <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-300">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-300">
           <Icon size={22} aria-hidden />
         </span>
         <h2 className="text-lg font-semibold">{dictionary.domains[domain.key]}</h2>
       </div>
 
-      <p className="mt-2 flex-1 text-sm text-zinc-600 dark:text-zinc-300">{dictionary.domainSummaries[domain.key]}</p>
+      <p className="mt-2 flex-1 text-sm text-zinc-600 dark:text-zinc-300">
+        {dictionary.domainSummaries[domain.key]}
+      </p>
 
       <div className="mt-4 space-y-1 border-t border-zinc-100 pt-3 dark:border-zinc-800">
         <p className="text-xs font-medium text-zinc-500">

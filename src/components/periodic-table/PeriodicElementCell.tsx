@@ -69,7 +69,9 @@ export default function PeriodicElementCell({
       </span>
       <span className="mt-0.5 text-xl leading-none font-bold tracking-tight sm:text-xl">{element.symbol}</span>
       <span className="mt-0.5 line-clamp-2 text-[10px] leading-tight font-medium sm:text-[10px]">{name}</span>
-      <span className="mt-auto pt-1 font-mono text-[10px] leading-none opacity-90">{formatAtomicMass(element)}</span>
+      <span className="mt-auto pt-1 font-mono text-[10px] leading-none opacity-90">
+        {formatAtomicMass(element)}
+      </span>
     </button>
   );
 }

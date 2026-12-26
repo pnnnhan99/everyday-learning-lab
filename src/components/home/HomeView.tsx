@@ -1,8 +1,7 @@
 'use client';
 
-import { Atom } from "lucide-react";
 import Link from 'next/link';
-import { ArrowRight, Boxes, Compass, FlaskConical, ShieldCheck } from 'lucide-react';
+import { Atom, ArrowRight, Boxes, Compass, FlaskConical, ShieldCheck } from 'lucide-react';
 
 import DomainCard from '@/components/learning/DomainCard';
 import {
@@ -31,27 +30,32 @@ export default function HomeView() {
               {dictionary.home.eyebrow}
             </p>
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{dictionary.home.title}</h1>
-            <p className="max-w-2xl text-base leading-7 text-zinc-600 dark:text-zinc-300">{dictionary.home.intro}</p>
+            <p className="max-w-2xl text-base leading-7 text-zinc-600 dark:text-zinc-300">
+              {dictionary.home.intro}
+            </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/explore"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               >
                 <Compass size={16} aria-hidden /> {dictionary.home.exploreCta}
               </Link>
               <Link
                 href="/lab/chemistry"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 transition hover:border-blue-400 hover:text-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:text-blue-400"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-zinc-200 px-4 py-2 text-sm font-medium text-zinc-700 transition hover:border-blue-400 hover:text-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:text-blue-400"
               >
                 <FlaskConical size={16} aria-hidden /> {dictionary.home.labCta}
               </Link>
             </div>
           </div>
 
-          <div aria-hidden className="relative hidden min-h-52 place-items-center overflow-hidden rounded-xl bg-[#142b49] sm:grid">
+          <div
+            aria-hidden
+            className="relative hidden min-h-52 place-items-center overflow-hidden rounded-xl bg-[#142b49] sm:grid"
+          >
             <Atom size={174} strokeWidth={0.8} className="text-teal-300" />
-            <div className="absolute size-64 rounded-full border border-dashed border-blue-300/60"/>
-            <div className="absolute size-80 rounded-full border border-blue-300/30"/>
+            <div className="absolute size-64 rounded-full border border-dashed border-blue-300/60" />
+            <div className="absolute size-80 rounded-full border border-blue-300/30" />
           </div>
         </section>
 
@@ -63,18 +67,24 @@ export default function HomeView() {
               </h2>
               <p className="text-sm text-zinc-600 dark:text-zinc-300">{dictionary.home.domainsIntro}</p>
             </div>
-            <Link href="/explore" className="text-sm font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400">
+            <Link
+              href="/explore"
+              className="text-sm font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400"
+            >
               {dictionary.common.browseAll}
             </Link>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {learningDomains.map((domain) => (
-              <DomainCard key={domain.key} domain={domain} />
-            ))}
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {learningDomains
+              .filter((domain) => domain.key !== 'realworld')
+              .map((domain) => (
+                <DomainCard key={domain.key} domain={domain} />
+              ))}
           </div>
         </section>
 
-        <section className="grid gap-4 lg:grid-cols-2">
+        <section className="grid gap-4 xl:grid-cols-3">
+          {challengeDomain && <DomainCard domain={challengeDomain} />}
           <div className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
             <h2 className="flex items-center gap-2 text-lg font-semibold">
               <Boxes size={18} aria-hidden /> {dictionary.home.threeDHeading}
@@ -105,39 +115,38 @@ export default function HomeView() {
             <h2 className="flex items-center gap-2 text-lg font-semibold">
               <ShieldCheck size={18} aria-hidden /> {dictionary.home.trustHeading}
             </h2>
-            <p className="mt-1 flex-1 text-sm leading-6 text-zinc-600 dark:text-zinc-300">{dictionary.home.trustBody}</p>
-            {featuredChallenge && featureLessonCard(featuredChallenge, dictionary.home.featuredChallenge, dictionary.home.tryIt)}
+            <p className="mt-1 flex-1 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+              {dictionary.home.trustBody}
+            </p>
+            {featuredChallenge &&
+              featureLessonCard(featuredChallenge, dictionary.home.featuredChallenge, dictionary.home.tryIt)}
           </div>
         </section>
-          <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
-            <h2 className="text-sm font-semibold text-zinc-700 dark:text-zinc-200">{dictionary.home.loopHeading}</h2>
-            <ol className="mt-4 grid gap-4 md:grid-cols-5">
-              {dictionary.home.loop.map((step, index) => (
-                <li key={step.key} className="flex gap-2 md:flex-col">
-                  <span
-                    aria-hidden
-                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white"
-                  >
-                    {index + 1}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium">{step.label}</p>
-                    <p className="text-xs leading-5 text-zinc-500 dark:text-zinc-400">{step.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
+        <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
+          <h2 className="text-sm font-semibold text-zinc-700 dark:text-zinc-200">{dictionary.home.loopHeading}</h2>
+          <ol className="mt-4 grid gap-4 md:grid-cols-5">
+            {dictionary.home.loop.map((step, index) => (
+              <li key={step.key} className="flex gap-2 md:flex-col">
+                <span
+                  aria-hidden
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white"
+                >
+                  {index + 1}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium">{step.label}</p>
+                  <p className="text-xs leading-5 text-zinc-500 dark:text-zinc-400">{step.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </div>
   );
 }
 
-function featureLessonCard(
-  challenge: { id: string; title: string },
-  label: string,
-  cta: string,
-) {
+function featureLessonCard(challenge: { id: string; title: string }, label: string, cta: string) {
   return (
     <div className="mt-4 rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-950/50">
       <p className="text-xs font-semibold tracking-wide text-zinc-500 uppercase">{label}</p>

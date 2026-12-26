@@ -1,6 +1,6 @@
 'use client';
 
-import { useState,useEffect, type ReactNode } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import Sidebar from './Sidebar';
 import Header from './Header';
@@ -31,26 +31,49 @@ function pageMetadata(dictionary: Dictionary, pathname: string): PageMeta {
 }
 
 export default function AppShell({ children }: { children: ReactNode }) {
-  const [offline,setOffline]=useState(false);
-  useEffect(()=>{
-    const sync=()=>setOffline(!navigator.onLine);
+  const [offline, setOffline] = useState(false);
+  useEffect(() => {
+    const sync = () => setOffline(!navigator.onLine);
     sync();
-    window.addEventListener('online',sync);
-    window.addEventListener('offline',sync);
-    return ()=>{window.removeEventListener('online',sync);window.removeEventListener('offline',sync)};
-  },[]);
+    window.addEventListener('online', sync);
+    window.addEventListener('offline', sync);
+    return () => {
+      window.removeEventListener('online', sync);
+      window.removeEventListener('offline', sync);
+    };
+  }, []);
   const pathname = usePathname();
 
   const closeSidebar = useUiStore((s) => s.closeSidebar);
   const hydrate = useUiStore((s) => s.hydrate);
   const hydrateLab = useLabStore((s) => s.hydrate);
+  const hydrated = useUiStore((s) => s.hydrated);
+  const theme = useUiStore((s) => s.theme);
+  useEffect(() => {
+    if (!hydrated) return;
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem('ess:theme', theme);
+    } catch {
+      /* ignore */
+    }
+  }, [theme, hydrated]);
+
   const locale = useUiStore((s) => s.locale);
   const dictionary = getDictionary(locale);
 
-  useEffect(() => { hydrate(); }, [hydrate]);
-  useEffect(() => { hydrateLab(); }, [hydrateLab]);
-  useEffect(() => { closeSidebar(); }, [pathname, closeSidebar]);
-  useEffect(() => { document.documentElement.lang = locale; }, [locale]);
+  useEffect(() => {
+    hydrate();
+  }, [hydrate]);
+  useEffect(() => {
+    hydrateLab();
+  }, [hydrateLab]);
+  useEffect(() => {
+    closeSidebar();
+  }, [pathname, closeSidebar]);
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
 
   const meta = pageMetadata(dictionary, pathname);
 
@@ -65,8 +88,16 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header title={meta.title} subtitle={meta.subtitle} />
-        {offline&&<p role="status" className="bg-amber-100 text-amber-950 text-center p-3">{locale==='vi'?'Mất kết nối mạng. Một số dữ liệu có thể không tải được.':'Offline. Some data may be unavailable.'}</p>}
-        <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">{children}</main>
+        {offline && (
+          <p role="status" className="bg-amber-100 text-amber-950 text-center p-3">
+            {locale === 'vi'
+              ? 'Mất kết nối mạng. Một số dữ liệu có thể không tải được.'
+              : 'Offline. Some data may be unavailable.'}
+          </p>
+        )}
+        <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">
+          {children}
+        </main>
         <footer className="border-t border-zinc-200 px-4 py-3 text-xs text-zinc-500 dark:border-zinc-800">
           {dictionary.app.footer}
         </footer>

@@ -1,53 +1,172 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 /* Stitch HTML is a design reference, not an application class source. */
 @source not "../docs/design/stitch";
-
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
- --background:#f8fafc; --foreground:#0f172a; --brand:#142b49; --interactive:#2563eb;
- --surface:white; --raised:#f1f5f9; --line:#e2e8f0; --muted:#52647b; --error:#b91c1c;
- --chemistry:#0d9488; --physics:#7c3aed; --biology:#16a34a; --mathematics:#d97706;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --brand: #142b49;
+  --interactive: #2563eb;
+  --surface: white;
+  --raised: #f1f5f9;
+  --line: #e2e8f0;
+  --muted: #52647b;
+  --error: #b91c1c;
+  --chemistry: #0d9488;
+  --physics: #7c3aed;
+  --biology: #16a34a;
+  --mathematics: #d97706;
 }
 .dark {
- color-scheme:dark;
- --background:#0b1220; --foreground:#f1f5f9; --brand:#b2c8ed; --interactive:#60a5fa;
- --surface:#111a2e; --raised:#182338; --line:#26354f; --muted:#94a3b8; --error:#fca5a5;
+  color-scheme: dark;
+  --background: #0b1220;
+  --foreground: #f1f5f9;
+  --brand: #b2c8ed;
+  --interactive: #60a5fa;
+  --surface: #111a2e;
+  --raised: #182338;
+  --line: #26354f;
+  --muted: #94a3b8;
+  --error: #fca5a5;
 }
 @theme inline {
- --font-sans:var(--font-body); --font-mono:var(--font-values);
- --color-background:var(--background); --color-foreground:var(--foreground);
- --color-brand:var(--brand); --color-interactive:var(--interactive); --color-surface:var(--surface);
- --color-raised:var(--raised); --color-line:var(--line); --color-muted:var(--muted);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-values);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-interactive: var(--interactive);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
 }
 @theme {
- --color-zinc-50:#f8fafc; --color-zinc-100:#f1f5f9; --color-zinc-200:#e2e8f0;
- --color-zinc-300:#cbd5e1; --color-zinc-400:#94a3b8; --color-zinc-500:#586b83;
- --color-zinc-600:#475569; --color-zinc-700:#334155; --color-zinc-800:#26354f;
- --color-zinc-900:#111a2e; --color-zinc-950:#0b1220; --color-blue-600:#2563eb;
+  --color-zinc-50: #f8fafc;
+  --color-zinc-100: #f1f5f9;
+  --color-zinc-200: #e2e8f0;
+  --color-zinc-300: #cbd5e1;
+  --color-zinc-400: #94a3b8;
+  --color-zinc-500: #52647b;
+  --color-zinc-600: #475569;
+  --color-zinc-700: #334155;
+  --color-zinc-800: #26354f;
+  --color-zinc-900: #111a2e;
+  --color-zinc-950: #0b1220;
+  --color-blue-600: #2563eb;
 }
 @layer base {
- html {scroll-padding-block:5rem}
- body {background:var(--background);color:var(--foreground);font-family:var(--font-body),sans-serif;overflow-wrap:anywhere}
- h1,h2,h3 {font-family:var(--font-heading),sans-serif;color:var(--brand);line-height:1.2}
- button:enabled,select {cursor:pointer}
- input,select,textarea {min-width:0;max-width:100%;border-radius:.5rem;background:var(--surface)}
- input:not([type=checkbox],[type=radio],[type=range]),select {min-height:44px}
- :focus-visible {outline:3px solid var(--interactive);outline-offset:2px}
- button,a,input,select {transition:background-color 120ms,border-color 120ms}
+  .dark {
+    --color-zinc-500: #aabbd1;
+  }
+  :root:not(.dark) {
+    --color-zinc-400: #586880;
+  }
+  html {
+    scroll-padding-block: 5rem;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body), sans-serif;
+    overflow-wrap: anywhere;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading), sans-serif;
+    color: var(--brand);
+    line-height: 1.2;
+  }
+  button:enabled,
+  select {
+    cursor: pointer;
+  }
+  input,
+  select,
+  textarea {
+    min-width: 0;
+    max-width: 100%;
+    border-radius: 0.5rem;
+    background: var(--surface);
+  }
+  input:not([type='checkbox'], [type='radio'], [type='range']),
+  select {
+    min-height: 44px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--interactive);
+    outline-offset: 2px;
+  }
+  button,
+  a,
+  input,
+  select {
+    transition:
+      background-color 120ms,
+      border-color 120ms;
+  }
 }
-.shell-header :is(button,a) {align-items:center;justify-content:center;min-width:44px;min-height:44px;border-color:var(--line)}
-.shell-header :is(button,a):hover {background:var(--raised)}
-.mobile-nav {padding-bottom:env(safe-area-inset-bottom)}
-@media(max-width:63.99rem){body {padding-bottom:calc(4rem + env(safe-area-inset-bottom))}}
-@media(max-width:40rem){main > .p-6 {padding:1rem}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after {transition-duration:0s!important;animation-duration:0s!important;scroll-behavior:auto!important}}
+.shell-header :is(button, a) {
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-color: var(--line);
+}
+.shell-header :is(button, a):hover {
+  background: var(--raised);
+}
+.mobile-nav {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@media (max-width: 63.99rem) {
+  body {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 40rem) {
+  main > .p-6 {
+    padding: 1rem;
+  }
+  .shell-header button,
+  .shell-header a {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
 
-[data-domain=chemistry]{--subject:var(--chemistry)}
-[data-domain=physics]{--subject:var(--physics)}
-[data-domain=biology]{--subject:var(--biology)}
-[data-domain=mathematics]{--subject:var(--mathematics)}
-.subject {border-top:4px solid var(--subject,var(--interactive));background:var(--surface)}
-.subject > div:first-child > span:first-child {background:color-mix(in srgb,var(--subject,var(--interactive)) 12%,var(--surface));color:color-mix(in srgb,var(--subject,var(--interactive)) 55%,var(--foreground))}
-.subject:hover {box-shadow:0 5px 18px #142b4910}
+[data-domain='chemistry'] {
+  --subject: var(--chemistry);
+}
+[data-domain='physics'] {
+  --subject: var(--physics);
+}
+[data-domain='biology'] {
+  --subject: var(--biology);
+}
+[data-domain='mathematics'] {
+  --subject: var(--mathematics);
+}
+.subject {
+  border-top: 4px solid var(--subject, var(--interactive));
+  background: var(--surface);
+}
+.subject > div:first-child > span:first-child {
+  background: color-mix(in srgb, var(--subject, var(--interactive)) 12%, var(--surface));
+  color: color-mix(in srgb, var(--subject, var(--interactive)) 55%, var(--foreground));
+}
+.subject:hover {
+  box-shadow: 0 5px 18px #142b4910;
+}

@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 import type { Challenge } from '../../learning/types';
 import { getLocalizedChallenge, getLocalizedLesson } from '../../learning/catalog';
+import { simulationCopy } from '@/i18n/simulation';
 import { useDictionary, useLocale } from '@/i18n/useDictionary';
 import { registerAllSimulations } from '../../simulations';
 import { globalRegistry } from '../../core/simulation/registry';
@@ -79,25 +80,33 @@ export const ChallengeDetail: React.FC<{ challenge: Challenge }> = ({ challenge:
         <div className="rounded-xl border border-line bg-surface p-5">
           <h2 className="text-base font-semibold text-foreground">{dictionary.challenge.requiredConcepts}</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-foreground">
-            {challenge.requiredConcepts.map((concept) => <li key={concept}>{concept}</li>)}
+            {challenge.requiredConcepts.map((concept) => (
+              <li key={concept}>{concept}</li>
+            ))}
           </ul>
         </div>
         <div className="rounded-xl border border-line bg-surface p-5">
           <h2 className="text-base font-semibold text-foreground">{dictionary.challenge.stepsHeading}</h2>
           <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-foreground">
-            {challenge.steps.map((step) => <li key={step}>{step}</li>)}
+            {challenge.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
           </ol>
         </div>
         <div className="rounded-xl border border-line bg-surface p-5">
           <h2 className="text-base font-semibold text-foreground">{dictionary.challenge.evidenceHeading}</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-foreground">
-            {challenge.evidence.map((item) => <li key={item}>{item}</li>)}
+            {challenge.evidence.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
         </div>
         <div className="rounded-xl border border-line bg-surface p-5">
           <h2 className="text-base font-semibold text-foreground">{dictionary.challenge.constraints}</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-foreground">
-            {challenge.constraints.map((item) => <li key={item}>{item}</li>)}
+            {challenge.constraints.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
         </div>
       </section>
@@ -107,11 +116,14 @@ export const ChallengeDetail: React.FC<{ challenge: Challenge }> = ({ challenge:
         <p className="text-sm text-muted">{dictionary.challenge.tryModelsIntro}</p>
         <div className="grid gap-3 sm:grid-cols-2">
           {challenge.linkedSimulationIds.map((id) => {
-            const metadata = globalRegistry.get(id)?.metadata;
+            const raw = globalRegistry.get(id)?.metadata;
+            const metadata = raw && simulationCopy(raw, locale);
             return (
               <div key={id} className="rounded-lg border border-line bg-surface p-4">
                 <h3 className="text-base font-medium text-foreground">{metadata?.name ?? id}</h3>
-                <p className="mt-1 text-xs text-muted">{metadata?.description ?? dictionary.lesson.simulationNotFound}</p>
+                <p className="mt-1 text-xs text-muted">
+                  {metadata?.description ?? dictionary.lesson.simulationNotFound}
+                </p>
                 {metadata && (
                   <div className="mt-3 space-y-3">
                     <SimulationInputs
@@ -128,7 +140,11 @@ export const ChallengeDetail: React.FC<{ challenge: Challenge }> = ({ challenge:
                     >
                       {running[id] ? dictionary.challenge.running : dictionary.challenge.run}
                     </button>
-                    {errors[id] && <p role="alert" className="text-sm text-red-800 dark:text-red-300">{errors[id]}</p>}
+                    {errors[id] && (
+                      <p role="alert" className="text-sm text-red-800 dark:text-red-300">
+                        {errors[id]}
+                      </p>
+                    )}
                     {results[id] !== undefined && (
                       <SimulationResult result={results[id]} metadata={metadata} tone="light" />
                     )}
@@ -138,10 +154,14 @@ export const ChallengeDetail: React.FC<{ challenge: Challenge }> = ({ challenge:
                   <details className="mt-3 text-xs text-muted">
                     <summary className="cursor-pointer">{dictionary.challenge.assumptionsLimitations}</summary>
                     <ul className="mt-1 list-disc pl-4">
-                      {metadata.assumptions.map((item) => <li key={item}>{item}</li>)}
+                      {metadata.assumptions.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
                     </ul>
                     <ul className="mt-1 list-disc pl-4">
-                      {metadata.limitations.map((item) => <li key={item}>{item}</li>)}
+                      {metadata.limitations.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
                     </ul>
                   </details>
                 )}
@@ -164,7 +184,10 @@ export const ChallengeDetail: React.FC<{ challenge: Challenge }> = ({ challenge:
               const title = getLocalizedLesson(slug, locale)?.title ?? slug;
               return (
                 <li key={slug}>
-                  <Link href={`/learn/${slug}`} className="rounded-full border border-line px-3 py-1 text-sm text-blue-400 hover:border-line">
+                  <Link
+                    href={`/learn/${slug}`}
+                    className="rounded-full border border-line px-3 py-1 text-sm text-interactive hover:border-line"
+                  >
                     {title}
                   </Link>
                 </li>

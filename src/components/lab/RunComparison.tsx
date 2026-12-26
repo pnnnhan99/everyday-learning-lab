@@ -4,7 +4,8 @@ import ConfirmAction from '../layout/ConfirmAction';
 import { useCallback, useState, useSyncExternalStore } from 'react';
 import { Save, Trash2 } from 'lucide-react';
 
-import { useDictionary } from '@/i18n/useDictionary';
+import { viLabels } from '@/i18n/simulation';
+import { useLocale, useDictionary } from '@/i18n/useDictionary';
 import {
   addSavedRun,
   createSavedRun,
@@ -49,6 +50,7 @@ function unitFor(runs: SavedRun[], pick: (run: SavedRun) => SavedValue[], key: s
 export function RunComparisonTable({ runs, onRemove }: RunComparisonTableProps) {
   const dictionary = useDictionary();
 
+  const locale = useLocale();
   if (runs.length === 0) return null;
 
   const inputKeys = uniqueKeys(runs, (run) => run.inputs);
@@ -60,8 +62,11 @@ export function RunComparisonTable({ runs, onRemove }: RunComparisonTableProps) 
       const unit = unitFor(runs, pick, key);
       return (
         <tr key={`${kind}-${key}`} className="border-t border-zinc-200 dark:border-zinc-800">
-          <th scope="row" className="sticky left-0 bg-raised py-2 pr-3 text-left font-normal text-zinc-600 dark:text-zinc-300">
-            {humanizeKey(key)}
+          <th
+            scope="row"
+            className="sticky left-0 min-w-24 bg-raised py-2 pr-3 text-left font-normal text-zinc-600 dark:text-zinc-300"
+          >
+            {(locale === 'vi' && viLabels[key]) || humanizeKey(key)}
             {unit ? <span className="ml-1 text-xs text-zinc-400">({unit})</span> : null}
           </th>
           {runs.map((run) => {
@@ -78,16 +83,24 @@ export function RunComparisonTable({ runs, onRemove }: RunComparisonTableProps) 
   }
 
   return (
-    <div tabIndex={0} role="region" aria-label={dictionary.lab.savedRuns} className="mt-4 overflow-x-auto rounded-lg border border-line bg-raised p-3">
-      <table className="w-full min-w-[32rem] border-collapse text-sm">
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label={dictionary.lab.savedRuns}
+      className="mt-4 overflow-x-auto rounded-lg border border-line bg-raised p-3"
+    >
+      <table className="w-full border-collapse text-sm">
         <caption className="sr-only">{dictionary.lab.savedRuns}</caption>
         <thead>
           <tr>
-            <th scope="col" className="pb-2 pr-3 text-left text-xs font-medium tracking-widest text-zinc-500 uppercase">
+            <th
+              scope="col"
+              className="pb-2 pr-3 text-left text-xs font-medium tracking-widest text-zinc-500 uppercase"
+            >
               {dictionary.lab.comparison}
             </th>
             {runs.map((run, index) => (
-              <th key={run.id} scope="col" className="px-3 pb-2 text-right align-bottom">
+              <th key={run.id} scope="col" className="min-w-28 px-2 pb-2 text-right align-bottom">
                 <span className="block text-xs font-semibold text-zinc-700 dark:text-zinc-200">
                   {dictionary.lab.runLabel} {runs.length - index}
                 </span>
@@ -177,9 +190,7 @@ export default function RunComparison({ simulationId, inputs, scalars }: RunComp
 
   return (
     <section className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
-      <h2 className="text-xs font-medium tracking-widest text-zinc-500 uppercase">
-        {dictionary.lab.comparison}
-      </h2>
+      <h2 className="text-xs font-medium tracking-widest text-zinc-500 uppercase">{dictionary.lab.comparison}</h2>
       <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">{dictionary.lab.comparisonIntro}</p>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -192,13 +203,15 @@ export default function RunComparison({ simulationId, inputs, scalars }: RunComp
           <Save size={14} /> {dictionary.lab.saveRun}
         </button>
         {runs.length > 0 ? (
-          <ConfirmAction title={dictionary.lab.clearSavedRuns} onConfirm={clear}><button
-            type="button"
+          <ConfirmAction title={dictionary.lab.clearSavedRuns} onConfirm={clear}>
+            <button
+              type="button"
 
-            className="text-sm text-zinc-500 underline-offset-2 hover:text-red-600 hover:underline dark:hover:text-red-400"
-          >
-            {dictionary.lab.clearSavedRuns}
-          </button></ConfirmAction>
+              className="text-sm text-zinc-500 underline-offset-2 hover:text-red-600 hover:underline dark:hover:text-red-400"
+            >
+              {dictionary.lab.clearSavedRuns}
+            </button>
+          </ConfirmAction>
         ) : null}
         <span role="status" className="text-xs text-green-700 dark:text-green-400">
           {announcement}

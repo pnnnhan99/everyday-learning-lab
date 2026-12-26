@@ -99,7 +99,9 @@ export const SelfCheck: React.FC<{ assessment: Assessment }> = ({ assessment }) 
               {result && (
                 <p
                   className={`text-xs leading-5 ${
-                    result.isCorrect ? 'text-emerald-800 dark:text-emerald-300' : 'text-amber-800 dark:text-amber-300'
+                    result.isCorrect
+                      ? 'text-emerald-800 dark:text-emerald-300'
+                      : 'text-amber-800 dark:text-amber-300'
                   }`}
                 >
                   <strong className="font-semibold">
@@ -116,14 +118,15 @@ export const SelfCheck: React.FC<{ assessment: Assessment }> = ({ assessment }) 
           {!submitted ? (
             <button
               type="submit"
-              className="rounded bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+              className="rounded min-h-11 bg-emerald-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
             >
               {dictionary.lesson.checkAnswers}
             </button>
           ) : (
             <>
               <p className="text-sm text-foreground">
-                {dictionary.lesson.score}: <strong className="text-foreground">{graded?.correctCount}</strong> / {graded?.total}
+                {dictionary.lesson.score}: <strong className="text-foreground">{graded?.correctCount}</strong> /{' '}
+                {graded?.total}
               </p>
               <button
                 type="button"

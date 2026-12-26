@@ -6,6 +6,7 @@ import React, { useMemo, useState } from 'react';
 import type { Lesson, ReviewStatus } from '@/learning/types';
 import { getLab3dModelForLesson, getLocalizedLesson } from '@/learning/catalog';
 import { lab3dHref } from '@/learning/lab3d';
+import { simulationCopy } from '@/i18n/simulation';
 import { useDictionary, useLocale } from '@/i18n/useDictionary';
 import { registerAllSimulations } from '@/simulations';
 import { globalRegistry } from '@/core/simulation/registry';
@@ -77,10 +78,7 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
   };
 
   const lessonSimulations = useMemo(
-    () =>
-      lesson.sections
-        .flatMap((section) => section.applications)
-        .filter((app) => app.type === 'simulation'),
+    () => lesson.sections.flatMap((section) => section.applications).filter((app) => app.type === 'simulation'),
     [lesson],
   );
 
@@ -115,16 +113,30 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
         )}
       </header>
       <nav className="flex flex-wrap gap-2">
-        {lesson.sections.map((section,index)=><a key={section.id} href={`#lesson-${section.id}`} className="rounded-lg border border-line bg-surface p-3 text-sm text-interactive hover:underline">{index+1}. {section.title}</a>)}
+        {lesson.sections.map((section, index) => (
+          <a
+            key={section.id}
+            href={`#lesson-${section.id}`}
+            className="rounded-lg border border-line bg-surface p-3 text-sm text-interactive hover:underline"
+          >
+            {index + 1}. {section.title}
+          </a>
+        ))}
       </nav>
 
       {lesson.sections.map((section) => (
-        <section id={`lesson-${section.id}`} key={section.id} className="space-y-4 rounded-xl border border-line bg-surface p-5">
+        <section
+          id={`lesson-${section.id}`}
+          key={section.id}
+          className="space-y-4 rounded-xl border border-line bg-surface p-5"
+        >
           <h2 className="text-xl font-semibold text-foreground">{section.title}</h2>
           <p className="text-base leading-7 text-foreground">{section.content}</p>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">{dictionary.lesson.objectives}</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">
+              {dictionary.lesson.objectives}
+            </h3>
             <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-foreground">
               {section.objectives.map((objective) => (
                 <li key={objective}>{objective}</li>
@@ -133,10 +145,12 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">{dictionary.lesson.applications}</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">
+              {dictionary.lesson.applications}
+            </h3>
             {section.applications.map((app) => {
               const simulation = app.type === 'simulation' ? globalRegistry.get(app.resourceId) : undefined;
-              const metadata = simulation?.metadata;
+              const metadata = simulation && simulationCopy(simulation.metadata, locale);
               const current = inputs[app.resourceId] ?? metadata?.defaults ?? {};
               const result = results[app.resourceId];
               const error = errors[app.resourceId];
@@ -171,7 +185,11 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
                         {running[app.resourceId] ? dictionary.lesson.running : dictionary.lesson.runSimulation}
                       </button>
 
-                      {error && <p role="alert" className="text-sm text-red-800 dark:text-red-300">{error}</p>}
+                      {error && (
+                        <p role="alert" className="text-sm text-red-800 dark:text-red-300">
+                          {error}
+                        </p>
+                      )}
 
                       {result !== undefined && (
                         <SimulationResult result={result} metadata={metadata} tone="light" />
@@ -200,7 +218,9 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
 
           {section.assessments.length > 0 && (
             <div className="space-y-2">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">{dictionary.lesson.selfCheck}</h3>
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">
+                {dictionary.lesson.selfCheck}
+              </h3>
               {section.assessments.map((assessment) => (
                 <SelfCheck key={assessment.id} assessment={assessment} />
               ))}
@@ -213,7 +233,8 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
         <section className="space-y-3">
           <h2 className="text-xl font-semibold text-foreground">{dictionary.lesson.assumptionsHeading}</h2>
           {Array.from(new Set(lessonSimulations.map((s) => s.resourceId))).map((id) => {
-            const metadata = globalRegistry.get(id)?.metadata;
+            const raw = globalRegistry.get(id)?.metadata;
+            const metadata = raw && simulationCopy(raw, locale);
             if (!metadata) return null;
             return (
               <details key={id} className="rounded-lg border border-line bg-surface p-4">
@@ -237,7 +258,9 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
                   </div>
                   {metadata.safetyNotes && metadata.safetyNotes.length > 0 && (
                     <div>
-                      <h3 className="font-semibold text-amber-800 dark:text-amber-300">{dictionary.lesson.safety}</h3>
+                      <h3 className="font-semibold text-amber-800 dark:text-amber-300">
+                        {dictionary.lesson.safety}
+                      </h3>
                       <ul className="list-disc pl-5 text-amber-800 dark:text-amber-300">
                         {metadata.safetyNotes.map((item) => (
                           <li key={item}>{item}</li>
@@ -250,7 +273,12 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
                     <ul className="list-disc pl-5">
                       {metadata.references.map((ref) => (
                         <li key={ref.url}>
-                          <a className="text-blue-400 hover:text-blue-300" href={ref.url} target="_blank" rel="noreferrer">
+                          <a
+                            className="text-interactive hover:underline"
+                            href={ref.url}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
                             {ref.title}
                           </a>
                         </li>
@@ -282,4 +310,4 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
       )}
     </div>
   );
-}
+};
