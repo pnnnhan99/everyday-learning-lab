@@ -43,3 +43,11 @@
 @media(max-width:63.99rem){body {padding-bottom:calc(4rem + env(safe-area-inset-bottom))}}
 @media(max-width:40rem){main > .p-6 {padding:1rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after {transition-duration:0s!important;animation-duration:0s!important;scroll-behavior:auto!important}}
+
+[data-domain=chemistry]{--subject:var(--chemistry)}
+[data-domain=physics]{--subject:var(--physics)}
+[data-domain=biology]{--subject:var(--biology)}
+[data-domain=mathematics]{--subject:var(--mathematics)}
+.subject {border-top:4px solid var(--subject,var(--interactive));background:var(--surface)}
+.subject > div:first-child > span:first-child {background:color-mix(in srgb,var(--subject,var(--interactive)) 12%,var(--surface));color:color-mix(in srgb,var(--subject,var(--interactive)) 55%,var(--foreground))}
+.subject:hover {box-shadow:0 5px 18px #142b4910}

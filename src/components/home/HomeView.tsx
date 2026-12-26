@@ -1,5 +1,6 @@
 'use client';
 
+import { Atom } from "lucide-react";
 import Link from 'next/link';
 import { ArrowRight, Boxes, Compass, FlaskConical, ShieldCheck } from 'lucide-react';
 
@@ -23,7 +24,7 @@ export default function HomeView() {
 
   return (
     <div className="flex-1 p-6">
-      <div className="mx-auto max-w-6xl space-y-10">
+      <div className="mx-auto max-w-6xl space-y-6">
         <section className="grid gap-6 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-[1.4fr_1fr] dark:border-zinc-800 dark:bg-zinc-900/40">
           <div className="space-y-4">
             <p className="text-xs font-semibold tracking-[0.24em] text-blue-600 uppercase dark:text-blue-400">
@@ -47,24 +48,10 @@ export default function HomeView() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
-            <h2 className="text-sm font-semibold text-zinc-700 dark:text-zinc-200">{dictionary.home.loopHeading}</h2>
-            <ol className="mt-3 space-y-2.5">
-              {dictionary.home.loop.map((step, index) => (
-                <li key={step.key} className="flex gap-3">
-                  <span
-                    aria-hidden
-                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white"
-                  >
-                    {index + 1}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium">{step.label}</p>
-                    <p className="text-xs leading-5 text-zinc-500 dark:text-zinc-400">{step.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+          <div aria-hidden className="relative hidden min-h-52 place-items-center overflow-hidden rounded-xl bg-[#142b49] sm:grid">
+            <Atom size={174} strokeWidth={0.8} className="text-teal-300" />
+            <div className="absolute size-64 rounded-full border border-dashed border-blue-300/60"/>
+            <div className="absolute size-80 rounded-full border border-blue-300/30"/>
           </div>
         </section>
 
@@ -80,7 +67,7 @@ export default function HomeView() {
               {dictionary.common.browseAll}
             </Link>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {learningDomains.map((domain) => (
               <DomainCard key={domain.key} domain={domain} />
             ))}
@@ -122,6 +109,25 @@ export default function HomeView() {
             {featuredChallenge && featureLessonCard(featuredChallenge, dictionary.home.featuredChallenge, dictionary.home.tryIt)}
           </div>
         </section>
+          <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-950/50">
+            <h2 className="text-sm font-semibold text-zinc-700 dark:text-zinc-200">{dictionary.home.loopHeading}</h2>
+            <ol className="mt-4 grid gap-4 md:grid-cols-5">
+              {dictionary.home.loop.map((step, index) => (
+                <li key={step.key} className="flex gap-2 md:flex-col">
+                  <span
+                    aria-hidden
+                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white"
+                  >
+                    {index + 1}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">{step.label}</p>
+                    <p className="text-xs leading-5 text-zinc-500 dark:text-zinc-400">{step.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
       </div>
     </div>
   );

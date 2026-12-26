@@ -18,8 +18,8 @@ registerAllSimulations();
 
 function reviewBadgeStyle(status: ReviewStatus): string {
   return status === 'expert-reviewed'
-    ? 'border-emerald-400/40 bg-emerald-400/10 text-emerald-200'
-    : 'border-amber-400/40 bg-amber-400/10 text-amber-200';
+    ? 'border-emerald-400/40 bg-emerald-400/10 text-emerald-800 dark:text-emerald-300'
+    : 'border-amber-400/40 bg-amber-400/10 text-amber-800 dark:text-amber-300';
 }
 
 export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLesson }) => {
@@ -88,13 +88,13 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
   const lab3dModel = getLab3dModelForLesson(lesson.id);
 
   return (
-    <div className="space-y-10 text-white">
-      <header className="space-y-2">
-        <p className="text-xs uppercase tracking-wide text-white/40">
+    <div className="mx-auto max-w-4xl space-y-6 text-foreground">
+      <header className="space-y-3 rounded-2xl border border-line bg-surface p-5">
+        <p className="text-xs uppercase tracking-wide text-muted">
           {dictionary.domains[lesson.domain]} · {dictionary.difficulty[lesson.difficulty]}
         </p>
         <h1 className="text-3xl font-bold tracking-tight">{lesson.title}</h1>
-        <p className="text-sm text-white/60">{lesson.description}</p>
+        <p className="text-sm text-muted">{lesson.description}</p>
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <span className={`rounded-full border px-2 py-0.5 text-xs ${reviewBadgeStyle(reviewStatus)}`}>
             {dictionary.review[reviewStatus]}
@@ -102,27 +102,30 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
           {lab3dModel && (
             <Link
               href={lab3dHref(lab3dModel)}
-              className="text-sm text-sky-300 hover:text-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+              className="text-sm text-sky-800 dark:text-sky-300 hover:text-sky-800 dark:text-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
             >
               {dictionary.lesson.chooseDomain} →
             </Link>
           )}
         </div>
         {lesson.prerequisites.length > 0 && (
-          <p className="text-xs text-white/40">
+          <p className="text-xs text-muted">
             {dictionary.lesson.prerequisites}: {lesson.prerequisites.join(', ')}
           </p>
         )}
       </header>
+      <nav className="flex flex-wrap gap-2">
+        {lesson.sections.map((section,index)=><a key={section.id} href={`#lesson-${section.id}`} className="rounded-lg border border-line bg-surface p-3 text-sm text-interactive hover:underline">{index+1}. {section.title}</a>)}
+      </nav>
 
       {lesson.sections.map((section) => (
-        <section key={section.id} className="space-y-4 rounded-xl border border-white/10 bg-white/5 p-5">
-          <h2 className="text-xl font-semibold text-white/90">{section.title}</h2>
-          <p className="text-sm leading-relaxed text-white/70">{section.content}</p>
+        <section id={`lesson-${section.id}`} key={section.id} className="space-y-4 rounded-xl border border-line bg-surface p-5">
+          <h2 className="text-xl font-semibold text-foreground">{section.title}</h2>
+          <p className="text-base leading-7 text-foreground">{section.content}</p>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-white/50">{dictionary.lesson.objectives}</h3>
-            <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-white/70">
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">{dictionary.lesson.objectives}</h3>
+            <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-foreground">
               {section.objectives.map((objective) => (
                 <li key={objective}>{objective}</li>
               ))}
@@ -130,7 +133,7 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-white/50">{dictionary.lesson.applications}</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">{dictionary.lesson.applications}</h3>
             {section.applications.map((app) => {
               const simulation = app.type === 'simulation' ? globalRegistry.get(app.resourceId) : undefined;
               const metadata = simulation?.metadata;
@@ -139,13 +142,13 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
               const error = errors[app.resourceId];
 
               return (
-                <div key={app.id} className="rounded-lg border border-white/10 bg-black/20 p-4">
+                <div key={app.id} className="rounded-lg border border-line bg-surface p-4">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h4 className="text-base font-medium text-white">{app.title}</h4>
-                      <p className="text-sm text-white/60">{app.description}</p>
+                      <h4 className="text-base font-medium text-foreground">{app.title}</h4>
+                      <p className="text-sm text-muted">{app.description}</p>
                     </div>
-                    <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs text-white/50">
+                    <span className="rounded-full bg-surface px-2 py-0.5 text-xs text-muted">
                       {app.type === 'simulation' ? dictionary.lesson.simulationLabel : app.type}
                     </span>
                   </div>
@@ -168,7 +171,7 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
                         {running[app.resourceId] ? dictionary.lesson.running : dictionary.lesson.runSimulation}
                       </button>
 
-                      {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
+                      {error && <p role="alert" className="text-sm text-red-800 dark:text-red-300">{error}</p>}
 
                       {result !== undefined && (
                         <SimulationResult result={result} metadata={metadata} tone="dark" />
@@ -176,7 +179,7 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
 
                       <button
                         type="button"
-                        className="text-xs text-white/40 underline"
+                        className="text-xs text-muted underline"
                         onClick={() => handleRunSimulation(app.resourceId)}
                         disabled={running[app.resourceId]}
                       >
@@ -186,7 +189,7 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
                   )}
 
                   {app.type !== 'simulation' && (
-                    <p className="mt-3 text-xs text-white/40">
+                    <p className="mt-3 text-xs text-muted">
                       {app.type} resource: {app.resourceId}
                     </p>
                   )}
@@ -197,7 +200,7 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
 
           {section.assessments.length > 0 && (
             <div className="space-y-2">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-white/50">{dictionary.lesson.selfCheck}</h3>
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">{dictionary.lesson.selfCheck}</h3>
               {section.assessments.map((assessment) => (
                 <SelfCheck key={assessment.id} assessment={assessment} />
               ))}
@@ -208,16 +211,16 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
 
       {lessonSimulations.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-xl font-semibold text-white/90">{dictionary.lesson.assumptionsHeading}</h2>
+          <h2 className="text-xl font-semibold text-foreground">{dictionary.lesson.assumptionsHeading}</h2>
           {Array.from(new Set(lessonSimulations.map((s) => s.resourceId))).map((id) => {
             const metadata = globalRegistry.get(id)?.metadata;
             if (!metadata) return null;
             return (
-              <details key={id} className="rounded-lg border border-white/10 bg-white/5 p-4">
-                <summary className="cursor-pointer text-sm font-medium text-white">{metadata.name}</summary>
-                <div className="mt-3 space-y-2 text-sm text-white/70">
+              <details key={id} className="rounded-lg border border-line bg-surface p-4">
+                <summary className="cursor-pointer text-sm font-medium text-foreground">{metadata.name}</summary>
+                <div className="mt-3 space-y-2 text-sm text-foreground">
                   <div>
-                    <h3 className="font-semibold text-white/80">{dictionary.lesson.assumptions}</h3>
+                    <h3 className="font-semibold text-foreground">{dictionary.lesson.assumptions}</h3>
                     <ul className="list-disc pl-5">
                       {metadata.assumptions.map((item) => (
                         <li key={item}>{item}</li>
@@ -225,7 +228,7 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
                     </ul>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-white/80">{dictionary.lesson.limitations}</h3>
+                    <h3 className="font-semibold text-foreground">{dictionary.lesson.limitations}</h3>
                     <ul className="list-disc pl-5">
                       {metadata.limitations.map((item) => (
                         <li key={item}>{item}</li>
@@ -234,8 +237,8 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
                   </div>
                   {metadata.safetyNotes && metadata.safetyNotes.length > 0 && (
                     <div>
-                      <h3 className="font-semibold text-amber-300">{dictionary.lesson.safety}</h3>
-                      <ul className="list-disc pl-5 text-amber-200/80">
+                      <h3 className="font-semibold text-amber-800 dark:text-amber-300">{dictionary.lesson.safety}</h3>
+                      <ul className="list-disc pl-5 text-amber-800 dark:text-amber-300">
                         {metadata.safetyNotes.map((item) => (
                           <li key={item}>{item}</li>
                         ))}
@@ -243,7 +246,7 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
                     </div>
                   )}
                   <div>
-                    <h3 className="font-semibold text-white/80">{dictionary.lesson.references}</h3>
+                    <h3 className="font-semibold text-foreground">{dictionary.lesson.references}</h3>
                     <ul className="list-disc pl-5">
                       {metadata.references.map((ref) => (
                         <li key={ref.url}>
@@ -261,15 +264,15 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
         </section>
       )}
 
-      <section className="space-y-3 rounded-xl border border-white/10 bg-white/5 p-5">
-        <h2 className="text-xl font-semibold text-white/90">{dictionary.lesson.applyReflect}</h2>
-        <p className="text-sm text-white/70">{dictionary.lesson.applyReflectBody}</p>
-        <p className="text-sm text-white/70">{dictionary.lesson.reflectionPrompt}</p>
+      <section className="space-y-3 rounded-xl border border-line bg-surface p-5">
+        <h2 className="text-xl font-semibold text-foreground">{dictionary.lesson.applyReflect}</h2>
+        <p className="text-sm text-foreground">{dictionary.lesson.applyReflectBody}</p>
+        <p className="text-sm text-foreground">{dictionary.lesson.reflectionPrompt}</p>
       </section>
 
       {lesson.references.length > 0 && (
-        <section className="space-y-2 text-sm text-white/50">
-          <h2 className="text-base font-semibold text-white/80">{dictionary.lesson.lessonReferences}</h2>
+        <section className="space-y-2 text-sm text-muted">
+          <h2 className="text-base font-semibold text-foreground">{dictionary.lesson.lessonReferences}</h2>
           <ul className="list-disc pl-5">
             {lesson.references.map((ref) => (
               <li key={ref}>{ref}</li>

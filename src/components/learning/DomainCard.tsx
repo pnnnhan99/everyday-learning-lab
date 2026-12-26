@@ -42,10 +42,10 @@ export default function DomainCard({ domain }: { domain: LearningDomain }) {
   const reviewStatus: ReviewStatus | undefined = lesson?.reviewStatus ?? challenge?.reviewStatus;
 
   return (
-    <article className="flex flex-col rounded-xl border border-zinc-200 bg-white p-5 shadow-sm transition hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700">
+    <article data-domain={domain.key} className="subject flex flex-col rounded-xl border border-zinc-200 bg-white p-5 shadow-sm transition hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700">
       <div className="flex items-center gap-2">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-300">
-          <Icon size={17} aria-hidden />
+        <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950 dark:text-blue-300">
+          <Icon size={22} aria-hidden />
         </span>
         <h2 className="text-lg font-semibold">{dictionary.domains[domain.key]}</h2>
       </div>

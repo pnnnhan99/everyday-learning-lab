@@ -1,5 +1,8 @@
 'use client';
 
+import { useState } from 'react';
+import {useLocale} from '@/i18n/useDictionary';
+import {getDomainLesson,getDomainChallenge,getLocalizedLesson,getLocalizedChallenge} from '@/learning/catalog';
 import Link from 'next/link';
 import { FlaskConical, Grid3x3 } from 'lucide-react';
 
@@ -12,6 +15,13 @@ registerAllSimulations();
 
 export default function ExploreView() {
   const dictionary = useDictionary();
+  const locale=useLocale();
+  const [search,setSearch]=useState('');
+  const [subject,setSubject]=useState('');
+  const label=locale==='vi'?'Tìm chủ đề, bài học':'Search topics and lessons';
+  const results=learningDomains.filter(domain=>
+    (!subject||domain.key===subject)&&
+    [dictionary.domains[domain.key],dictionary.domainSummaries[domain.key],getLocalizedLesson(getDomainLesson(domain)?.id,locale)?.title,getLocalizedChallenge(getDomainChallenge(domain)?.id,locale)?.title].join(' ').toLowerCase().includes(search.toLowerCase().trim()));
   const simulations = globalRegistry.list();
 
   return (
@@ -22,12 +32,27 @@ export default function ExploreView() {
           <p className="max-w-3xl text-zinc-600 dark:text-zinc-300">{dictionary.explore.intro}</p>
         </header>
 
+        <div className="flex flex-wrap gap-3 rounded-xl bg-surface border border-line p-4">
+          <input type="search" className="grow rounded-lg border border-line px-3" placeholder={label} aria-label={label} value={search} onChange={event=>setSearch(event.target.value)}/>
+          <select aria-label={dictionary.explore.domainsHeading} className="border border-line px-3" value={subject} onChange={event=>setSubject(event.target.value)}>
+            <option value="">{locale==='vi'?'Tất cả môn học':'All subjects'}</option>
+            {learningDomains.map(({key})=><option key={key} value={key}>{dictionary.domains[key]}</option>)}
+          </select>
+          <button className="text-interactive min-h-11" onClick={()=>{setSearch('');setSubject('')}}>{locale==='vi'?'Đặt lại':'Reset'}</button>
+        </div>
+        {!results.length&&<p role="status">{locale==='vi'?'Không tìm thấy chủ đề phù hợp':'No matching topics'}</p>}
+        {subject==='chemistry'&&<nav data-domain="chemistry" className="subject flex flex-wrap gap-4 rounded-xl p-5 text-interactive">
+          <Link href="/lab/chemistry">{dictionary.nav.chemistryLab}</Link>
+          <Link href="/elements">{dictionary.nav.elements}</Link>
+          <Link href="/reactions">{dictionary.nav.reactions}</Link>
+          <Link href="/chemistry/periodic-table">{dictionary.nav.periodicTable}</Link>
+        </nav>}
         <section aria-labelledby="all-domains-heading" className="space-y-4">
           <h2 id="all-domains-heading" className="text-xl font-semibold">
             {dictionary.explore.domainsHeading}
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {learningDomains.map((domain) => (
+            {results.map((domain) => (
               <DomainCard key={domain.key} domain={domain} />
             ))}
           </div>

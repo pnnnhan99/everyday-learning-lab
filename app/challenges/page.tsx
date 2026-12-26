@@ -33,13 +33,13 @@ export default function ChallengesPage() {
             return (
               <article
                 key={challenge.id}
-                className="flex flex-col rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40"
+                className="flex flex-col rounded-xl border-t-4 border-t-interactive border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40"
               >
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full border border-zinc-200 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-zinc-500 uppercase dark:border-zinc-700">
+                  <span className="rounded-full border border-zinc-200 px-2 py-0.5 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:border-zinc-700">
                     {dictionary.domains[challenge.domain]}
                   </span>
-                  <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase ${DIFFICULTY_STYLES[challenge.difficulty]}`}>
+                  <span className={`rounded-full border px-2 py-0.5 text-xs font-semibold uppercase ${DIFFICULTY_STYLES[challenge.difficulty]}`}>
                     {dictionary.difficulty[challenge.difficulty]}
                   </span>
                 </div>

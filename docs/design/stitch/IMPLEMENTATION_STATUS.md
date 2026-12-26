@@ -29,3 +29,5 @@ UI-0 baseline ae3c571. Lint and TypeScript had no diagnostics. 305 tests and val
 |[future_features_design_concepts_only_desktop](raw/future_features_design_concepts_only_desktop/code.html)|-|-|DEFERRED|outside MVP|-|-|-|-|-|
 
 UI-A. Theme bootstrap, local preferences, font subsets, drawer, rail and bottom navigation. Browser acceptance tracked below.
+
+UI-B. Domain accents and local illustration, Explore search and chemistry links, lesson navigation and assessment surfaces. Recommendations remain catalog-driven.
