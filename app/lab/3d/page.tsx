@@ -124,8 +124,8 @@ function Lab3DPageInner() {
   const selected = models.find((item) => item.id === model) ?? models[0];
 
   return (
-    <main className="flex-1 p-6">
-      <div className="mx-auto max-w-5xl space-y-6">
+    <div className="flex-1 p-6">
+      <div className="mx-auto max-w-6xl space-y-4">
         <header className="space-y-2">
           <p className="text-xs font-semibold tracking-[0.24em] text-sky-600 uppercase dark:text-sky-300">
             {t.eyebrow}
@@ -144,7 +144,7 @@ function Lab3DPageInner() {
                 setModel(item.id);
                 setCameraCommand(null);
               }}
-              className={`rounded-xl border px-4 py-2 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 ${
+              className={`min-h-11 rounded-full border px-4 py-2 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 ${
                 model === item.id
                   ? 'border-sky-500 bg-sky-50 text-sky-700 dark:border-sky-300 dark:bg-sky-300/15 dark:text-sky-100'
                   : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900/40 dark:text-zinc-300 dark:hover:bg-zinc-900'
@@ -174,7 +174,7 @@ function Lab3DPageInner() {
                 key={key}
                 type="button"
                 onClick={() => sendCameraCommand(command)}
-                className="min-h-10 rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-xs font-medium text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 sm:text-sm"
+                className="min-h-11 rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-xs font-medium text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 sm:text-sm"
               >
                 {label}
               </button>
@@ -190,7 +190,7 @@ function Lab3DPageInner() {
                 type="button"
                 aria-pressed={quality === value}
                 onClick={() => setQuality(value)}
-                className={`min-h-10 rounded-lg border px-3 py-2 text-xs font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 sm:text-sm ${
+                className={`min-h-11 rounded-lg border px-3 py-2 text-xs font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 sm:text-sm ${
                   quality === value
                     ? 'border-sky-300 bg-sky-300/15 text-white'
                     : 'border-white/20 bg-white/5 text-white/80 hover:bg-white/10'
@@ -204,7 +204,7 @@ function Lab3DPageInner() {
           <p id={sceneAltTextId} className="sr-only">
             {modelAltText(model, dictionary)}
           </p>
-          <div className="h-[340px] w-full sm:h-[460px]" role="img" aria-describedby={sceneAltTextId}>
+          <div className="h-[clamp(18rem,52dvh,36rem)] w-full" role="img" aria-describedby={sceneAltTextId}>
             <SceneErrorBoundary>
               <Scene
                 key={model}
@@ -305,7 +305,7 @@ function Lab3DPageInner() {
           </section>
         )}
       </div>
-    </main>
+    </div>
   );
 }
 

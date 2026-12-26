@@ -7,7 +7,8 @@ import { ArrowLeft, Play, RotateCcw } from 'lucide-react';
 import { registerAllSimulations, globalRegistry } from '@/simulations';
 import { validateSimulationInput } from '@/core/simulation/validation';
 import type { SimulationContract } from '@/core/simulation/types';
-import { useDictionary } from '@/i18n/useDictionary';
+import { simulationCopy } from '@/i18n/simulation';
+import { useLocale,useDictionary } from '@/i18n/useDictionary';
 import { type SavedValue } from '@/lib/simRuns';
 import { describeResult } from '@/lib/simulationView';
 import RunComparison from '@/components/lab/RunComparison';
@@ -18,6 +19,7 @@ registerAllSimulations();
 
 export default function LabSimulationPage({ params }: { params: Promise<{ simulationId: string }> }) {
   const { simulationId } = use(params);
+  const locale=useLocale();
   const dictionary = useDictionary();
   const sim = globalRegistry.get(simulationId);
 
@@ -45,7 +47,7 @@ export default function LabSimulationPage({ params }: { params: Promise<{ simula
     );
   }
 
-  const metadata = sim.metadata;
+  const metadata = simulationCopy(sim.metadata,locale);
 
   async function run() {
     if (!sim) return;
@@ -88,7 +90,7 @@ export default function LabSimulationPage({ params }: { params: Promise<{ simula
 
   return (
     <div className="flex-1 p-6">
-      <div className="mx-auto max-w-4xl space-y-5">
+      <div className="mx-auto max-w-6xl space-y-5">
         <header className="space-y-2">
           <Link
             href="/lab"
@@ -99,15 +101,16 @@ export default function LabSimulationPage({ params }: { params: Promise<{ simula
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-semibold">{metadata.name}</h1>
             <span className="rounded-full border border-zinc-200 px-2 py-0.5 text-[11px] font-medium tracking-wide text-zinc-500 uppercase dark:border-zinc-700">
-              {metadata.domain}
+              {dictionary.domains[metadata.domain]}
             </span>
           </div>
           <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{metadata.description}</p>
         </header>
 
+        <div className="grid items-start gap-5 xl:grid-cols-[20rem_minmax(0,1fr)]">
         <section className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
           <h2 className="text-[11px] font-medium tracking-widest text-zinc-500 uppercase">{dictionary.lab.inputsHeading}</h2>
-          <div className="mt-3">
+          <div className="mt-3 xl:[&>div]:grid-cols-1">
             <SimulationInputs
               metadata={metadata}
               values={inputs}
@@ -120,14 +123,14 @@ export default function LabSimulationPage({ params }: { params: Promise<{ simula
               type="button"
               onClick={run}
               disabled={running}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-blue-500 disabled:opacity-60"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-blue-500 disabled:opacity-60"
             >
               <Play size={14} /> {running ? dictionary.lab.running : dictionary.lab.runSimulation}
             </button>
             <button
               type="button"
               onClick={reset}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 px-3 py-2 text-sm text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-900"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-zinc-300 px-3 py-2 text-sm text-zinc-700 transition hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-900"
             >
               <RotateCcw size={14} /> {dictionary.lab.resetInputs}
             </button>
@@ -155,8 +158,8 @@ export default function LabSimulationPage({ params }: { params: Promise<{ simula
 
         {result !== undefined ? (
           <SimulationResult result={result} metadata={metadata} testId="sim-result" />
-        ) : null}
-
+        ) : <div className="grid min-h-52 place-items-center rounded-xl border border-dashed border-line bg-raised p-6 text-muted">{locale==='vi'?'Chọn tham số và chạy mô phỏng để xem kết quả.':'Set the inputs and run the simulation to see results.'}</div>}
+        </div>
         <RunComparison
           simulationId={simulationId}
           inputs={lastRunInputs}

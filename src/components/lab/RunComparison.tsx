@@ -59,9 +59,9 @@ export function RunComparisonTable({ runs, onRemove }: RunComparisonTableProps) 
       const unit = unitFor(runs, pick, key);
       return (
         <tr key={`${kind}-${key}`} className="border-t border-zinc-200 dark:border-zinc-800">
-          <th scope="row" className="py-2 pr-3 text-left font-normal text-zinc-600 dark:text-zinc-300">
+          <th scope="row" className="sticky left-0 bg-raised py-2 pr-3 text-left font-normal text-zinc-600 dark:text-zinc-300">
             {humanizeKey(key)}
-            {unit ? <span className="ml-1 text-[11px] text-zinc-400">({unit})</span> : null}
+            {unit ? <span className="ml-1 text-xs text-zinc-400">({unit})</span> : null}
           </th>
           {runs.map((run) => {
             const value = pick(run).find((entry) => entry.key === key);
@@ -77,12 +77,12 @@ export function RunComparisonTable({ runs, onRemove }: RunComparisonTableProps) 
   }
 
   return (
-    <div className="mt-3 overflow-x-auto">
+    <div tabIndex={0} role="region" aria-label={dictionary.lab.savedRuns} className="mt-4 overflow-x-auto rounded-lg border border-line bg-raised p-3">
       <table className="w-full min-w-[32rem] border-collapse text-sm">
         <caption className="sr-only">{dictionary.lab.savedRuns}</caption>
         <thead>
           <tr>
-            <th scope="col" className="pb-2 pr-3 text-left text-[11px] font-medium tracking-widest text-zinc-500 uppercase">
+            <th scope="col" className="pb-2 pr-3 text-left text-xs font-medium tracking-widest text-zinc-500 uppercase">
               {dictionary.lab.comparison}
             </th>
             {runs.map((run, index) => (
@@ -97,7 +97,7 @@ export function RunComparisonTable({ runs, onRemove }: RunComparisonTableProps) 
                   <button
                     type="button"
                     onClick={() => onRemove(run.id)}
-                    className="mt-1 inline-flex items-center gap-1 text-[11px] font-normal text-zinc-500 hover:text-red-600 dark:hover:text-red-400"
+                    className="mt-1 inline-flex items-center gap-1 text-xs font-normal text-zinc-500 hover:text-red-600 dark:hover:text-red-400"
                     aria-label={`${dictionary.lab.removeRun} ${dictionary.lab.runLabel} ${runs.length - index}`}
                   >
                     <Trash2 size={11} aria-hidden /> {dictionary.lab.removeRun}
@@ -113,7 +113,7 @@ export function RunComparisonTable({ runs, onRemove }: RunComparisonTableProps) 
               <th
                 colSpan={runs.length + 1}
                 scope="rowgroup"
-                className="pt-3 pb-1 text-left text-[11px] font-medium tracking-widest text-zinc-500 uppercase"
+                className="pt-3 pb-1 text-left text-xs font-medium tracking-widest text-zinc-500 uppercase"
               >
                 {dictionary.lab.inputsHeadingComparison}
               </th>
@@ -125,7 +125,7 @@ export function RunComparisonTable({ runs, onRemove }: RunComparisonTableProps) 
               <th
                 colSpan={runs.length + 1}
                 scope="rowgroup"
-                className="pt-3 pb-1 text-left text-[11px] font-medium tracking-widest text-zinc-500 uppercase"
+                className="pt-3 pb-1 text-left text-xs font-medium tracking-widest text-zinc-500 uppercase"
               >
                 {dictionary.lab.outputsHeadingComparison}
               </th>
@@ -176,7 +176,7 @@ export default function RunComparison({ simulationId, inputs, scalars }: RunComp
 
   return (
     <section className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
-      <h2 className="text-[11px] font-medium tracking-widest text-zinc-500 uppercase">
+      <h2 className="text-xs font-medium tracking-widest text-zinc-500 uppercase">
         {dictionary.lab.comparison}
       </h2>
       <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">{dictionary.lab.comparisonIntro}</p>

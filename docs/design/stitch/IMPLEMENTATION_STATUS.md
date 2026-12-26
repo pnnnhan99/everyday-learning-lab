@@ -33,3 +33,5 @@ UI-A. Theme bootstrap, local preferences, font subsets, drawer, rail and bottom 
 UI-B. Domain accents and local illustration, Explore search and chemistry links, lesson navigation and assessment surfaces. Recommendations remain catalog-driven.
 
 UI-C. Bench selection stages substances for Mix. Drag retains automatic mixing. Separate catalog cards, horizontally scrolling scientific grid and modal results.
+
+UI-D. Registry filters, localized model summaries, two-column runner, projectile plot from engine samples with independent axes in metres, responsive canvas and scrollable comparisons.

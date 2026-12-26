@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import {useLocale} from '@/i18n/useDictionary';
 import {getDomainLesson,getDomainChallenge,getLocalizedLesson,getLocalizedChallenge} from '@/learning/catalog';
+import {simulationCopy} from '@/i18n/simulation';
 import Link from 'next/link';
 import { FlaskConical, Grid3x3 } from 'lucide-react';
 
@@ -90,7 +91,7 @@ export default function ExploreView() {
                   href={`/lab/${sim.id}`}
                   className="inline-block rounded-lg border border-zinc-200 px-3 py-1.5 text-sm text-zinc-700 transition hover:border-blue-400 hover:text-blue-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:text-blue-400"
                 >
-                  {sim.metadata.name}
+                  {simulationCopy(sim.metadata,locale).name}
                 </Link>
               </li>
             ))}
