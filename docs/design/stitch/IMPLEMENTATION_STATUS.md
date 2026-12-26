@@ -27,3 +27,5 @@ UI-0 baseline ae3c571. Lint and TypeScript had no diagnostics. 305 tests and val
 |[19_admin_workspace_desktop](raw/19_admin_workspace_desktop/code.html)|/admin|AdminForms|PARTIAL|authorization|-|-|-|-|-|
 |[20_global_system_states_desktop](raw/20_global_system_states_desktop/code.html)|/*|AppShell|PARTIAL|offline|-|-|-|-|-|
 |[future_features_design_concepts_only_desktop](raw/future_features_design_concepts_only_desktop/code.html)|-|-|DEFERRED|outside MVP|-|-|-|-|-|
+
+UI-A. Theme bootstrap, local preferences, font subsets, drawer, rail and bottom navigation. Browser acceptance tracked below.

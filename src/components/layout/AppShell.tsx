@@ -32,7 +32,7 @@ function pageMetadata(dictionary: Dictionary, pathname: string): PageMeta {
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const sidebarOpen = useUiStore((s) => s.sidebarOpen);
+
   const closeSidebar = useUiStore((s) => s.closeSidebar);
   const hydrate = useUiStore((s) => s.hydrate);
   const hydrateLab = useLabStore((s) => s.hydrate);
@@ -47,7 +47,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const meta = pageMetadata(dictionary, pathname);
 
   return (
-    <div className="flex min-h-screen bg-zinc-50 dark:bg-black">
+    <div className="flex min-h-screen bg-background">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
@@ -55,13 +55,6 @@ export default function AppShell({ children }: { children: ReactNode }) {
         {dictionary.app.skipToContent}
       </a>
       <Sidebar />
-      {sidebarOpen && (
-        <button
-          aria-label={dictionary.app.closeMenu}
-          onClick={closeSidebar}
-          className="fixed inset-0 z-30 bg-black/40 lg:hidden"
-        />
-      )}
       <div className="flex min-w-0 flex-1 flex-col">
         <Header title={meta.title} subtitle={meta.subtitle} />
         <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">{children}</main>

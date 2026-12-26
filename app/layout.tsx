@@ -1,19 +1,21 @@
 import type { ReactNode } from 'react';
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import AppShell from "@/components/layout/AppShell";
 import { SITE_DESCRIPTION, SITE_NAME, getSiteUrl } from "@/lib/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const bodyFont = Inter({
+  variable: "--font-body",
+  subsets: ["latin","vietnamese"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const values = JetBrains_Mono({
+  variable: "--font-values",
+  subsets: ["latin","vietnamese"],
 });
+
+const headings = Source_Sans_3({variable:"--font-heading", subsets:["latin","vietnamese"]});
 
 export const metadata: Metadata = {
   title: {
@@ -40,9 +42,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
-      lang="vi"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="vi" suppressHydrationWarning
+      className={`${bodyFont.variable} ${values.variable} ${headings.variable} h-full antialiased`}
     >
+      <head><script dangerouslySetInnerHTML={{__html: "try{document.documentElement.classList.toggle('dark',localStorage.getItem('ess:theme')==='dark')}catch{}"}} /></head>
       <body className="min-h-full flex flex-col">
         <AppShell>{children}</AppShell>
       </body>
