@@ -6,7 +6,7 @@ import React, { useMemo, useState } from 'react';
 import type { Lesson, ReviewStatus } from '@/learning/types';
 import { getLab3dModelForLesson, getLocalizedLesson } from '@/learning/catalog';
 import { lab3dHref } from '@/learning/lab3d';
-import { simulationCopy } from '@/i18n/simulation';
+import { simulationCopy, validationMessages } from '@/i18n/simulation';
 import { useDictionary, useLocale } from '@/i18n/useDictionary';
 import { registerAllSimulations } from '@/simulations';
 import { globalRegistry } from '@/core/simulation/registry';
@@ -42,7 +42,7 @@ export const LessonDetail: React.FC<{ lesson: Lesson }> = ({ lesson: canonicalLe
     const input = inputs[simulationId] ?? simulation.metadata.defaults ?? {};
     const validation = validateSimulationInput(input, simulation.metadata);
     if (!validation.ok) {
-      setErrors((prev) => ({ ...prev, [simulationId]: validation.errors.join(' ') }));
+      setErrors((prev) => ({ ...prev, [simulationId]: validationMessages(validation.errors,locale).join(' ') }));
       setResults((prev) => {
         const next = { ...prev };
         delete next[simulationId];

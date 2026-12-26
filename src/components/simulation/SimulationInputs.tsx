@@ -3,7 +3,7 @@
 import { useId } from 'react';
 
 import type { SimulationMetadata } from '@/core/simulation/types';
-import { viLabels } from '@/i18n/simulation';
+import { viLabels, simulationTerm } from '@/i18n/simulation';
 import { useLocale, useDictionary } from '@/i18n/useDictionary';
 import { humanizeKey } from '@/lib/simRuns';
 import { simulationInputKeys } from '@/lib/simulationView';
@@ -60,7 +60,7 @@ export function SimulationInputs({
           <label key={key} htmlFor={id} className={labelClass[tone]}>
             <span>
               {(locale === 'vi' && viLabels[key]) || humanizeKey(key)}{' '}
-              {metadata.units?.[key] ? `(${metadata.units[key]})` : ''}
+              {metadata.units?.[key] ? `(${simulationTerm(metadata.units[key],locale)})` : ''}
             </span>
             <input
               id={id}

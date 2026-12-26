@@ -1,6 +1,6 @@
 'use client';
 
-import { viLabels } from '@/i18n/simulation';
+import { viLabels, simulationTerm } from '@/i18n/simulation';
 import { useLocale, useDictionary } from '@/i18n/useDictionary';
 import { formatNumber, humanizeKey } from '@/lib/simRuns';
 import type { SimulationMetadata } from '@/core/simulation/types';
@@ -90,7 +90,14 @@ export function SimulationResult({
 }) {
   const locale = useLocale();
   const dictionary = useDictionary();
-  const view = describeResult(result, metadata);
+  const displayResult =
+    result && typeof result === 'object' && 'notes' in result && Array.isArray(result.notes)
+      ? {
+          ...result,
+          notes: result.notes.map((note) => (typeof note === 'string' ? simulationTerm(note, locale) : note)),
+        }
+      : result;
+  const view = describeResult(displayResult, metadata);
   const style = styles[tone];
 
   return (
@@ -114,7 +121,9 @@ export function SimulationResult({
               <dt className={style.label}>{(locale === 'vi' && viLabels[item.key]) || humanizeKey(item.key)}</dt>
               <dd className={style.value}>
                 {formatNumber(item.value)}
-                {item.unit ? <span className="ml-1 text-xs font-normal opacity-60">{item.unit}</span> : null}
+                {item.unit ? (
+                  <span className="ml-1 text-xs font-normal opacity-60">{simulationTerm(item.unit, locale)}</span>
+                ) : null}
               </dd>
             </div>
           ))}
@@ -145,7 +154,7 @@ export function SimulationResult({
           {view.others.map((item) => (
             <div key={item.key} className={`${style.nested} text-sm`}>
               <p className={style.muted}>{(locale === 'vi' && viLabels[item.key]) || humanizeKey(item.key)}</p>
-              <pre className={style.pre}>{item.value}</pre>
+              <p className="mt-1 whitespace-pre-wrap">{simulationTerm(item.value, locale)}</p>
             </div>
           ))}
         </div>

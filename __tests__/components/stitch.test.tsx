@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { simulationCopy } from '@/i18n/simulation';
+import { simulationCopy, simulationTerm, validationMessages } from '@/i18n/simulation';
 import { globalRegistry, registerAllSimulations } from '@/simulations';
 import { SimulationResult } from '@/components/simulation/SimulationResult';
 import ExploreView from '@/components/explore/ExploreView';
@@ -44,4 +44,12 @@ it('exposes search and all registry links on initial discovery', () => {
   const html = renderToStaticMarkup(<ExploreView />);
   expect(html).toContain('type="search"');
   for (const sim of globalRegistry.list()) expect(html).toContain('href="/lab/' + sim.id + '"');
+});
+
+it('translates validation feedback without changing values or units in storage', () => {
+  const errors = ['"angle" must be between 1 and 89 (got 92)'];
+  expect(validationMessages(errors, 'vi')[0]).toBe('Góc ném phải nằm trong khoảng 1 đến 89 (đã nhập 92).');
+  expect(validationMessages(errors, 'en')).toBe(errors);
+  expect(simulationTerm('degrees', 'vi')).toBe('độ');
+  expect(simulationTerm('m/s', 'vi')).toBe('m/s');
 });

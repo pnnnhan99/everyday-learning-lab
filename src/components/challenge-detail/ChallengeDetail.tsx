@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 import type { Challenge } from '../../learning/types';
 import { getLocalizedChallenge, getLocalizedLesson } from '../../learning/catalog';
-import { simulationCopy } from '@/i18n/simulation';
+import { simulationCopy, validationMessages } from '@/i18n/simulation';
 import { useDictionary, useLocale } from '@/i18n/useDictionary';
 import { registerAllSimulations } from '../../simulations';
 import { globalRegistry } from '../../core/simulation/registry';
@@ -40,7 +40,7 @@ export const ChallengeDetail: React.FC<{ challenge: Challenge }> = ({ challenge:
     const input = inputs[id] ?? simulation.metadata.defaults ?? {};
     const validation = validateSimulationInput(input, simulation.metadata);
     if (!validation.ok) {
-      setErrors((prev) => ({ ...prev, [id]: validation.errors.join(' ') }));
+      setErrors((prev) => ({ ...prev, [id]: validationMessages(validation.errors,locale).join(' ') }));
       return;
     }
     setRunning((prev) => ({ ...prev, [id]: true }));

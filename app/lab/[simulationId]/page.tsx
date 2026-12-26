@@ -7,7 +7,7 @@ import { ArrowLeft, Play, RotateCcw } from 'lucide-react';
 import { registerAllSimulations, globalRegistry } from '@/simulations';
 import { validateSimulationInput } from '@/core/simulation/validation';
 import type { SimulationContract } from '@/core/simulation/types';
-import { simulationCopy } from '@/i18n/simulation';
+import { simulationCopy, validationMessages } from '@/i18n/simulation';
 import { useLocale, useDictionary } from '@/i18n/useDictionary';
 import { type SavedValue } from '@/lib/simRuns';
 import { describeResult } from '@/lib/simulationView';
@@ -55,7 +55,7 @@ export default function LabSimulationPage({ params }: { params: Promise<{ simula
     if (!sim) return;
     const validation = validateSimulationInput(inputs, metadata);
     if (!validation.ok) {
-      setValidationErrors(validation.errors);
+      setValidationErrors(validationMessages(validation.errors,locale));
       setResult(undefined);
       setError('');
       return;

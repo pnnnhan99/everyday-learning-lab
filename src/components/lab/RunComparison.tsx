@@ -4,7 +4,7 @@ import ConfirmAction from '../layout/ConfirmAction';
 import { useCallback, useState, useSyncExternalStore } from 'react';
 import { Save, Trash2 } from 'lucide-react';
 
-import { viLabels } from '@/i18n/simulation';
+import { viLabels, simulationTerm } from '@/i18n/simulation';
 import { useLocale, useDictionary } from '@/i18n/useDictionary';
 import {
   addSavedRun,
@@ -67,7 +67,7 @@ export function RunComparisonTable({ runs, onRemove }: RunComparisonTableProps) 
             className="sticky left-0 min-w-24 bg-raised py-2 pr-3 text-left font-normal text-zinc-600 dark:text-zinc-300"
           >
             {(locale === 'vi' && viLabels[key]) || humanizeKey(key)}
-            {unit ? <span className="ml-1 text-xs text-zinc-400">({unit})</span> : null}
+            {unit ? <span className="ml-1 text-xs text-zinc-400">({simulationTerm(unit,locale)})</span> : null}
           </th>
           {runs.map((run) => {
             const value = pick(run).find((entry) => entry.key === key);

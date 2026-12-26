@@ -59,6 +59,26 @@ export function simulationCopy(metadata: SimulationMetadata, locale: Locale): Si
   return locale === 'vi' ? { ...metadata, ...vi[metadata.id] } : metadata;
 }
 export const viLabels: Record<string, string> = {
+  trajectory: 'Quỹ đạo',
+  photosynthesisRate: 'Tốc độ quang hợp',
+  respirationRate: 'Tốc độ hô hấp',
+  netRate: 'Tốc độ ròng',
+  oxygenReleased: 'O₂ giải phóng',
+  co2Consumed: 'CO₂ tiêu thụ',
+  notes: 'Ghi chú',
+  neutralized: 'Trung hòa',
+  excess: 'Chất dư',
+  observation: 'Hiện tượng',
+  valueA: 'Giá trị A',
+  valueB: 'Giá trị B',
+  crossProductL: 'Tích chéo trái',
+  crossProductR: 'Tích chéo phải',
+  comparison: 'So sánh',
+  decimalA: 'Số thập phân A',
+  decimalB: 'Số thập phân B',
+  equivalentA: 'Phân số tương đương A',
+  equivalentB: 'Phân số tương đương B',
+  explanation: 'Giải thích',
   speed: 'Vận tốc đầu',
   gravity: 'Gia tốc trọng trường',
   angle: 'Góc ném',
@@ -79,3 +99,59 @@ export const viLabels: Record<string, string> = {
   denominatorB: 'Mẫu số B',
   commonDenom: 'Mẫu số chung',
 };
+
+const viTerms: ReadonlyMap<string, string> = new Map([
+  ['degrees', 'độ'],
+  ['dimensionless', 'không thứ nguyên'],
+  ['mL (approx)', 'mL (ước tính)'],
+  ['cm² (scaled)', 'cm² (đã tính theo tỉ lệ)'],
+  ['arbitrary units', 'đơn vị tương đối'],
+  ['0-1 fraction (1 = full light)', '0–1 (1 = đủ ánh sáng)'],
+  ['0-1 fraction (1 = high)', '0–1 (1 = cao)'],
+  ['0-1 fraction (1 = sufficient)', '0–1 (1 = đủ)'],
+  ['true', 'Có'],
+  ['false', 'Không'],
+  ['none', 'Không có'],
+  ['base', 'Bazơ'],
+  ['acid', 'Axit'],
+  ['equal', 'Bằng nhau'],
+  ['greater', 'Lớn hơn'],
+  ['less', 'Nhỏ hơn'],
+  ['The fractions are equal (cross products equal).', 'Hai phân số bằng nhau vì hai tích chéo bằng nhau.'],
+  ['Fraction A is greater than fraction B.', 'Phân số A lớn hơn phân số B.'],
+  ['Fraction A is less than fraction B.', 'Phân số A nhỏ hơn phân số B.'],
+  [
+    'Model predicts carbon dioxide bubbles forming as the reaction proceeds.',
+    'Mô hình dự đoán có bọt khí CO₂ khi phản ứng diễn ra.',
+  ],
+  [
+    'No significant gas predicted under these input ranges.',
+    'Mô hình dự đoán lượng khí không đáng kể trong phạm vi đầu vào này.',
+  ],
+  [
+    'Low light: respiration dominates (net rate negative).',
+    'Khi thiếu sáng, hô hấp chiếm ưu thế (tốc độ ròng âm).',
+  ],
+  ['Water-limited: photosynthesis is strongly reduced.', 'Thiếu nước làm quang hợp giảm mạnh.'],
+  ['CO₂-limited: photosynthesis is strongly reduced.', 'Thiếu CO₂ làm quang hợp giảm mạnh.'],
+]);
+
+// Localize display strings only. Comparisons retain the original units in storage.
+export function simulationTerm(text: string, locale: Locale) {
+  return locale === 'vi' ? (viTerms.get(text) ?? text) : text;
+}
+
+export function validationMessages(errors: string[], locale: Locale) {
+  if (locale === 'en') return errors;
+  return errors.map((error) => {
+    const match = /^"([^"]+)" (.+)$/.exec(error);
+    if (!match) return error;
+    const label = viLabels[match[1]] ?? match[1];
+    const range = /^must be between (.+) and (.+) \(got (.+)\)$/.exec(match[2]);
+    if (range) return `${label} phải nằm trong khoảng ${range[1]} đến ${range[2]} (đã nhập ${range[3]}).`;
+    if (match[2] === 'must be a finite number') return `${label} phải là số hữu hạn.`;
+    if (match[2] === 'is not a valid input for this simulation')
+      return `${label} không phải đầu vào hợp lệ cho mô phỏng này.`;
+    return error;
+  });
+}
