@@ -57,19 +57,21 @@ export default function PeriodicElementCell({
       onFocus={() => onFocus(element.atomicNumber)}
       onKeyDown={(event) => onKeyDown(event, element.atomicNumber)}
       style={{ gridRow: position.row, gridColumn: position.column }}
-      className={`group relative flex min-h-[68px] min-w-0 flex-col rounded-lg border p-1.5 text-left text-zinc-900 transition-colors focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 motion-reduce:transition-none dark:text-zinc-50 ${style.cell} ${
+      className={`group relative flex min-h-20 min-w-0 flex-col rounded-lg border p-1.5 text-left text-zinc-900 transition-colors focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 motion-reduce:transition-none dark:text-zinc-50 ${style.cell} ${
         selected ? 'ring-2 ring-blue-700 ring-offset-1 dark:ring-blue-300 dark:ring-offset-zinc-950' : ''
       } ${dimmed ? 'opacity-30 grayscale' : ''}`}
     >
-      <span className="flex w-full items-start justify-between gap-1 text-[9px] leading-none">
+      <span className="flex w-full items-start justify-between gap-1 text-[10px] leading-none">
         <span aria-hidden className={`font-mono font-semibold tracking-tight ${style.text}`}>
           {CATEGORY_ABBREVIATIONS[element.category]}
         </span>
-        <span className="font-mono tabular-nums opacity-70">{element.atomicNumber}</span>
+        <span className="font-mono tabular-nums opacity-90">{element.atomicNumber}</span>
       </span>
-      <span className="mt-0.5 text-base leading-none font-bold tracking-tight sm:text-lg">{element.symbol}</span>
-      <span className="mt-0.5 line-clamp-2 text-[9px] leading-tight font-medium sm:text-[10px]">{name}</span>
-      <span className="mt-auto pt-1 font-mono text-[9px] leading-none opacity-70">{formatAtomicMass(element)}</span>
+      <span className="mt-0.5 text-xl leading-none font-bold tracking-tight sm:text-xl">{element.symbol}</span>
+      <span className="mt-0.5 line-clamp-2 text-[10px] leading-tight font-medium sm:text-[10px]">{name}</span>
+      <span className="mt-auto pt-1 font-mono text-[10px] leading-none opacity-90">
+        {formatAtomicMass(element)}
+      </span>
     </button>
   );
 }

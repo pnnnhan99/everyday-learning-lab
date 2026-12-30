@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useLocale, useDictionary } from '@/i18n/useDictionary';
 import AdminForms from '@/components/admin/AdminForms';
 import {
   clearMaintainerToken,
@@ -12,6 +13,8 @@ import {
 type Status = 'checking' | 'authorized' | 'locked';
 
 export default function AdminPage() {
+  const vi = useLocale() === 'vi';
+  const dictionary = useDictionary();
   const [token, setToken] = useState('');
   const [status, setStatus] = useState<Status>('checking');
   const [message, setMessage] = useState<string | null>(null);
@@ -66,30 +69,41 @@ export default function AdminPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
+      <h1 className="text-3xl mb-5 font-bold">{dictionary.pages.admin.title}</h1>
       {status === 'checking' && (
         <p className="rounded-xl border px-3 py-2 text-sm text-zinc-600 dark:text-zinc-300">
-          Checking maintainer access…
+          {vi ? 'Đang kiểm tra quyền quản trị…' : 'Checking maintainer access…'}
         </p>
       )}
 
       {status === 'authorized' ? (
         <>
           <div className="mb-4 flex items-center justify-between rounded-xl border border-green-300 bg-green-50 px-3 py-2 text-sm dark:border-green-800 dark:bg-green-950">
-            <span className="flex items-center gap-2 text-green-800 dark:text-green-200">Authorized</span>
-            <button onClick={logout} className="rounded-lg border px-2 py-1 text-xs">Logout</button>
+            <span className="flex items-center gap-2 text-green-800 dark:text-green-200">
+              {vi ? 'Đã xác thực' : 'Authorized'}
+            </span>
+            <button onClick={logout} className="rounded-lg border px-2 py-1 text-xs">
+              {vi ? 'Đăng xuất' : 'Logout'}
+            </button>
           </div>
           <AdminForms />
         </>
       ) : status === 'locked' ? (
-        <form onSubmit={saveToken} className="flex flex-col gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-950/30">
-          <h2 className="font-bold">Maintainer access</h2>
+        <form
+          onSubmit={saveToken}
+          className="mx-auto max-w-lg flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6"
+        >
+          <h2 className="font-bold">{vi ? 'Quyền quản trị' : 'Maintainer access'}</h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-300">
-            Enter your maintainer token to manage elements and reactions. The token is stored in this browser only.
+            {vi
+              ? 'Nhập mã quản trị để quản lý chất và phản ứng. Mã chỉ được lưu trong trình duyệt này.'
+              : 'Enter your maintainer token to manage elements and reactions. The token is stored in this browser only.'}
           </p>
           <input
             type="password"
             value={token}
             onChange={(event) => setToken(event.target.value)}
+            aria-label="MAINTAINER_TOKEN"
             placeholder="MAINTAINER_TOKEN"
             required
             className="rounded-lg border px-3 py-2 text-sm"
@@ -97,11 +111,15 @@ export default function AdminPage() {
           <button
             type="submit"
             disabled={verifying}
-            className="w-fit rounded-xl bg-zinc-900 px-4 py-2 text-sm text-white disabled:opacity-60"
+            className="w-fit rounded-xl bg-blue-600 px-4 py-2 text-sm text-white disabled:opacity-60"
           >
-            {verifying ? 'Verifying…' : 'Authorize'}
+            {verifying ? (vi ? 'Đang xác minh…' : 'Verifying…') : vi ? 'Xác minh' : 'Authorize'}
           </button>
-          {message && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{message}</p>}
+          {message && (
+            <p role="alert" className="text-sm text-red-700 dark:text-red-300">
+              {vi ? 'Mã quản trị không hợp lệ. Vui lòng thử lại.' : message}
+            </p>
+          )}
         </form>
       ) : null}
     </div>

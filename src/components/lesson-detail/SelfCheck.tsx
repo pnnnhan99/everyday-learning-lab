@@ -29,10 +29,10 @@ export const SelfCheck: React.FC<{ assessment: Assessment }> = ({ assessment }) 
 
   if (items.length === 0) {
     return (
-      <div className="rounded-lg border border-white/10 p-3">
-        <h4 className="text-sm font-medium text-white">{assessment.title}</h4>
-        <p className="text-sm text-white/60">{assessment.description}</p>
-        <p className="mt-1 text-xs italic text-white/40">
+      <div className="rounded-lg border border-line p-3">
+        <h4 className="text-sm font-medium text-foreground">{assessment.title}</h4>
+        <p className="text-sm text-muted">{assessment.description}</p>
+        <p className="mt-1 text-xs italic text-muted">
           {assessment.itemIds.length} {dictionary.lesson.itemsInAssessment} {assessment.type}.
         </p>
       </div>
@@ -40,10 +40,10 @@ export const SelfCheck: React.FC<{ assessment: Assessment }> = ({ assessment }) 
   }
 
   return (
-    <div className="space-y-4 rounded-lg border border-white/10 bg-black/20 p-4">
+    <div className="space-y-4 rounded-lg border border-line bg-surface p-4">
       <div>
-        <h4 className="text-sm font-medium text-white">{assessment.title}</h4>
-        <p className="text-sm text-white/60">{assessment.description}</p>
+        <h4 className="text-sm font-medium text-foreground">{assessment.title}</h4>
+        <p className="text-sm text-muted">{assessment.description}</p>
       </div>
 
       <form
@@ -57,7 +57,7 @@ export const SelfCheck: React.FC<{ assessment: Assessment }> = ({ assessment }) 
           const result = graded?.results.find((entry) => entry.id === item.id);
           return (
             <fieldset key={item.id} className="space-y-2">
-              <legend className="text-sm font-medium text-white/90">
+              <legend className="text-sm font-medium text-foreground">
                 {index + 1}. {item.prompt}
               </legend>
               <div className="space-y-1">
@@ -73,12 +73,12 @@ export const SelfCheck: React.FC<{ assessment: Assessment }> = ({ assessment }) 
                       key={option.id}
                       className={`flex items-start gap-2 rounded border px-3 py-2 text-sm transition ${
                         showAsCorrect
-                          ? 'border-emerald-400/60 bg-emerald-400/10 text-emerald-100'
+                          ? 'border-emerald-400/60 bg-emerald-400/10 text-emerald-800 dark:text-emerald-300'
                           : showAsIncorrect
-                            ? 'border-red-400/60 bg-red-400/10 text-red-100'
+                            ? 'border-red-400/60 bg-red-400/10 text-red-800 dark:text-red-300'
                             : result && isCorrectOption
-                              ? 'border-emerald-400/40 bg-emerald-400/5 text-white/80'
-                              : 'border-white/10 bg-white/5 text-white/80 hover:bg-white/10'
+                              ? 'border-emerald-400/40 bg-emerald-400/5 text-foreground'
+                              : 'border-line bg-surface text-foreground hover:bg-raised'
                       }`}
                     >
                       <input
@@ -99,7 +99,9 @@ export const SelfCheck: React.FC<{ assessment: Assessment }> = ({ assessment }) 
               {result && (
                 <p
                   className={`text-xs leading-5 ${
-                    result.isCorrect ? 'text-emerald-200' : 'text-amber-200'
+                    result.isCorrect
+                      ? 'text-emerald-800 dark:text-emerald-300'
+                      : 'text-amber-800 dark:text-amber-300'
                   }`}
                 >
                   <strong className="font-semibold">
@@ -116,25 +118,26 @@ export const SelfCheck: React.FC<{ assessment: Assessment }> = ({ assessment }) 
           {!submitted ? (
             <button
               type="submit"
-              className="rounded bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+              className="rounded min-h-11 bg-emerald-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
             >
               {dictionary.lesson.checkAnswers}
             </button>
           ) : (
             <>
-              <p className="text-sm text-white/70">
-                {dictionary.lesson.score}: <strong className="text-white">{graded?.correctCount}</strong> / {graded?.total}
+              <p className="text-sm text-foreground">
+                {dictionary.lesson.score}: <strong className="text-foreground">{graded?.correctCount}</strong> /{' '}
+                {graded?.total}
               </p>
               <button
                 type="button"
                 onClick={handleReset}
-                className="rounded border border-white/15 px-3 py-1.5 text-sm text-white/80 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
+                className="rounded border border-line px-3 py-1.5 text-sm text-foreground hover:bg-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
               >
                 {dictionary.lesson.tryAgain}
               </button>
             </>
           )}
-          <p className="text-xs text-white/40">{dictionary.lesson.answersLocal}</p>
+          <p className="text-xs text-muted">{dictionary.lesson.answersLocal}</p>
         </div>
       </form>
     </div>

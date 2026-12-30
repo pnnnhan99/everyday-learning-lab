@@ -27,8 +27,8 @@ export default function PeriodicTableFilters({
 }: PeriodicTableFiltersProps) {
   const t = dictionary.periodicTable;
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-900/50">
-      <div className="grid gap-3 sm:grid-cols-3">
+    <div className="flex flex-col gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 [&>label:first-child]:max-sm:col-span-2">
         <label className="space-y-1 text-xs font-medium text-zinc-600 dark:text-zinc-300">
           <span>{t.categoryFilter}</span>
           <select
@@ -93,8 +93,7 @@ export default function PeriodicTableFilters({
         </label>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-zinc-500 dark:text-zinc-400">{t.legendHint}</p>
+      <div className="flex flex-wrap items-center justify-end gap-2">
         <button
           type="button"
           onClick={onClear}

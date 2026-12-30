@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { FlaskConical, GraduationCap, ListChecks, Rocket } from 'lucide-react';
 
-import { challenges, getLocalizedChallenge } from '@/learning/catalog';
+import { challenges, getLocalizedChallenge, getLocalizedLesson } from '@/learning/catalog';
 import type { Challenge } from '@/learning/types';
 import { useDictionary, useLocale } from '@/i18n/useDictionary';
 
@@ -27,19 +27,21 @@ export default function ChallengesPage() {
           <p className="text-zinc-600 dark:text-zinc-300">{dictionary.challenge.intro}</p>
         </header>
 
-        <section className="grid gap-4 sm:grid-cols-2">
+        <section className="grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(min(100%,24rem),1fr))]">
           {challenges.map((canonicalChallenge) => {
             const challenge = getLocalizedChallenge(canonicalChallenge.id, locale) ?? canonicalChallenge;
             return (
               <article
                 key={challenge.id}
-                className="flex flex-col rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40"
+                className="flex flex-col rounded-xl border-t-4 border-t-interactive border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/40"
               >
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full border border-zinc-200 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-zinc-500 uppercase dark:border-zinc-700">
+                  <span className="rounded-full border border-zinc-200 px-2 py-0.5 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:border-zinc-700">
                     {dictionary.domains[challenge.domain]}
                   </span>
-                  <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase ${DIFFICULTY_STYLES[challenge.difficulty]}`}>
+                  <span
+                    className={`rounded-full border px-2 py-0.5 text-xs font-semibold uppercase ${DIFFICULTY_STYLES[challenge.difficulty]}`}
+                  >
                     {dictionary.difficulty[challenge.difficulty]}
                   </span>
                 </div>
@@ -52,17 +54,19 @@ export default function ChallengesPage() {
                   {challenge.realWorldQuestion}
                 </p>
 
-                <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-500">
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-500">
                   <span className="flex items-center gap-1">
                     <ListChecks size={13} aria-hidden /> {challenge.steps.length} {dictionary.challenge.steps}
                   </span>
                   <span className="flex items-center gap-1">
-                    <Rocket size={13} aria-hidden /> {challenge.evidence.length} {dictionary.challenge.evidenceItems}
+                    <Rocket size={13} aria-hidden /> {challenge.evidence.length}{' '}
+                    {dictionary.challenge.evidenceItems}
                   </span>
                   <span className="flex items-center gap-1">
-                    <GraduationCap size={13} aria-hidden /> {challenge.prerequisites.length} {dictionary.challenge.prerequisites}
+                    <GraduationCap size={13} aria-hidden /> {challenge.prerequisites.length}{' '}
+                    {dictionary.challenge.prerequisites}
                   </span>
-                </dl>
+                </div>
 
                 <div className="mt-3 flex flex-wrap gap-2">
                   {challenge.linkedSimulationIds.map((simId) => (
@@ -85,11 +89,11 @@ export default function ChallengesPage() {
                   </Link>
                   {challenge.relatedLessonIds.map((lessonId) => (
                     <Link
-                      key={lessonId}
+                      key={getLocalizedLesson(lessonId, locale)?.title ?? lessonId}
                       href={`/learn/${lessonId}`}
                       className="text-xs text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
                     >
-                      {dictionary.common.lesson}: {lessonId}
+                      {dictionary.common.lesson}: {getLocalizedLesson(lessonId, locale)?.title ?? lessonId}
                     </Link>
                   ))}
                 </div>

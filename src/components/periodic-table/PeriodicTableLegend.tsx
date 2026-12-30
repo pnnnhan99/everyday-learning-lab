@@ -25,7 +25,7 @@ export default function PeriodicTableLegend({
         </h2>
         <p className="text-xs text-zinc-500 dark:text-zinc-400">{t.legendHint}</p>
       </div>
-      <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-5">
+      <ul className="flex gap-2 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 xl:grid-cols-5">
         {ELEMENT_CATEGORIES.map((category) => {
           const active = activeCategory === category;
           const style = categoryStyles[category];
@@ -36,7 +36,7 @@ export default function PeriodicTableLegend({
                 aria-pressed={active}
                 onClick={() => onSelectCategory(active ? 'all' : category)}
                 title={t.categoryDescriptions[category]}
-                className={`flex w-full items-center gap-2 rounded-lg border px-2 py-1.5 text-left text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 motion-reduce:transition-none ${
+                className={`flex min-h-11 w-full items-center max-sm:whitespace-nowrap gap-2 rounded-lg border px-2 py-1.5 text-left text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 motion-reduce:transition-none ${
                   active
                     ? 'border-blue-600 bg-blue-50 text-blue-900 dark:border-blue-400 dark:bg-blue-950/50 dark:text-blue-100'
                     : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300'

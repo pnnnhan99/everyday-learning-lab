@@ -61,7 +61,7 @@ export default function PeriodicTableGrid({
       <p id="periodic-table-keyboard-hint" className="sr-only">
         {t.tableHint}
       </p>
-      <div className="overflow-x-auto pb-2">
+      <div className="overflow-x-auto overscroll-x-contain pb-3">
         <div
           role="group"
           aria-label={t.tableLabel}

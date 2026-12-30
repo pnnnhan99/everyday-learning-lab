@@ -3,7 +3,8 @@
 import { useId } from 'react';
 
 import type { SimulationMetadata } from '@/core/simulation/types';
-import { useDictionary } from '@/i18n/useDictionary';
+import { viLabels, simulationTerm } from '@/i18n/simulation';
+import { useLocale, useDictionary } from '@/i18n/useDictionary';
 import { humanizeKey } from '@/lib/simRuns';
 import { simulationInputKeys } from '@/lib/simulationView';
 
@@ -11,7 +12,7 @@ type Tone = 'light' | 'dark';
 
 const inputClass: Record<Tone, string> = {
   light:
-    'mt-1 rounded-md border border-zinc-300 bg-white px-2 py-1.5 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white',
+    'mt-1 font-mono rounded-md border border-zinc-300 bg-white px-2 py-1.5 text-sm text-zinc-900 focus:border-blue-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-white',
   dark: 'mt-1 rounded border border-white/15 bg-black/30 px-2 py-1 text-sm text-white focus:border-blue-400 focus:outline-none',
 };
 
@@ -21,7 +22,7 @@ const labelClass: Record<Tone, string> = {
 };
 
 const rangeClass: Record<Tone, string> = {
-  light: 'mt-1 text-[10px] text-zinc-400',
+  light: 'mt-1 text-xs text-muted',
   dark: 'mt-0.5 text-[10px] text-white/30',
 };
 
@@ -40,6 +41,7 @@ export function SimulationInputs({
   onChange: (key: string, value: number) => void;
   tone?: Tone;
 }) {
+  const locale = useLocale();
   const dictionary = useDictionary();
   const groupId = useId();
   const keys = simulationInputKeys(metadata);
@@ -50,14 +52,15 @@ export function SimulationInputs({
   }
 
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
+    <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))]">
       {keys.map((key) => {
         const range = ranges[key];
         const id = `${groupId}-${key}`;
         return (
           <label key={key} htmlFor={id} className={labelClass[tone]}>
             <span>
-              {humanizeKey(key)} {metadata.units?.[key] ? `(${metadata.units[key]})` : ''}
+              {(locale === 'vi' && viLabels[key]) || humanizeKey(key)}{' '}
+              {metadata.units?.[key] ? `(${simulationTerm(metadata.units[key],locale)})` : ''}
             </span>
             <input
               id={id}
@@ -66,10 +69,14 @@ export function SimulationInputs({
               min={range?.min}
               max={range?.max}
               step="any"
-              value={values[key] ?? ''}
-              onChange={(event) => onChange(key, Number(event.target.value))}
+              value={Number.isFinite(values[key]) ? values[key] : ''}
+              onChange={(event) => onChange(key, event.target.valueAsNumber)}
             />
-            {range ? <span className={rangeClass[tone]}>{range.min} – {range.max}</span> : null}
+            {range ? (
+              <span className={rangeClass[tone]}>
+                {range.min} – {range.max}
+              </span>
+            ) : null}
           </label>
         );
       })}

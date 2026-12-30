@@ -25,7 +25,7 @@ export default function PeriodicTableView() {
   const t = dictionary.periodicTable;
   const [filters, setFilters] = useState<PeriodicTableFilterState>(EMPTY_FILTERS);
   const [selectedAtomicNumber, setSelectedAtomicNumber] = useState<number | null>(null);
-  const selected = selectedAtomicNumber === null ? null : getPeriodicElement(selectedAtomicNumber) ?? null;
+  const selected = selectedAtomicNumber === null ? null : (getPeriodicElement(selectedAtomicNumber) ?? null);
   const activeFilters = hasActiveFilters(filters);
 
   const filtered = useMemo(() => filterElements(periodicElements, filters), [filters]);
@@ -47,7 +47,7 @@ export default function PeriodicTableView() {
 
   return (
     <div className="mx-auto w-full max-w-[1500px] px-4 py-6">
-      <div className="space-y-6">
+      <div className="space-y-4">
         <header className="space-y-2">
           <p className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.24em] text-blue-700 uppercase dark:text-blue-300">
             <Atom size={14} aria-hidden /> {t.eyebrow}
@@ -56,7 +56,7 @@ export default function PeriodicTableView() {
           <p className="max-w-4xl text-sm leading-6 text-zinc-600 dark:text-zinc-300">{t.intro}</p>
         </header>
 
-        <section aria-label={t.filtersLabel} className="space-y-3">
+        <section aria-label={t.filtersLabel} className="rounded-xl border border-line bg-surface p-4 space-y-3">
           <PeriodicTableSearch
             value={filters.query}
             onChange={(query) => setFilters((current) => ({ ...current, query }))}
@@ -73,6 +73,19 @@ export default function PeriodicTableView() {
             {filtered.length} / {periodicElements.length}{' '}
             {activeFilters ? `${countLabel} ${t.matching}` : countLabel}
           </p>
+          {activeFilters && filtered.length > 0 && (
+            <div className="flex gap-2 overflow-x-auto pb-1">
+              {filtered.map((element) => (
+                <button
+                  key={element.atomicNumber}
+                  onClick={() => setSelectedAtomicNumber(element.atomicNumber)}
+                  className="min-h-11 shrink-0 rounded-lg border border-line bg-raised px-3 text-sm"
+                >
+                  <strong className="font-mono">{element.symbol}</strong> {element.name[locale]}
+                </button>
+              ))}
+            </div>
+          )}
           {filtered.length === 0 && (
             <div
               role="status"

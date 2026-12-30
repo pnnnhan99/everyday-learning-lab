@@ -45,11 +45,15 @@ export default function ElementsView({
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6">
+      <h1 className="mb-4 text-3xl font-bold">{dictionary.pages.elements.title}</h1>
       <div className="flex flex-col gap-4">
         <form method="GET" action="/elements" className="flex flex-wrap items-center gap-2">
           <label className="relative flex-1 basis-64">
             <span className="sr-only">{t.searchLabel}</span>
-            <Search size={15} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-zinc-400" />
+            <Search
+              size={15}
+              className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-zinc-400"
+            />
             <input
               type="search"
               name="q"
@@ -65,7 +69,10 @@ export default function ElementsView({
             {dictionary.common.search}
           </button>
           {hasFilters && (
-            <Link href="/elements" className="px-1 text-sm text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300">
+            <Link
+              href="/elements"
+              className="px-1 text-sm text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300"
+            >
               {dictionary.common.clear}
             </Link>
           )}
@@ -101,12 +108,15 @@ export default function ElementsView({
             </Link>
           </div>
         ) : (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((raw) => {
               const el = localizeElement(raw, locale);
               const Icon = elementTypeIcon[el.type] ?? elementTypeIcon.chemical;
               return (
-                <article key={el.id} className="flex flex-col rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
+                <article
+                  key={el.id}
+                  className="flex flex-col rounded-xl bg-surface border border-zinc-200 border-l-4 border-l-teal-600 p-5 dark:border-zinc-800"
+                >
                   <div className="flex items-start gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800">
                       <Icon size={20} aria-hidden />
@@ -121,9 +131,7 @@ export default function ElementsView({
                   </div>
                   <p className="mt-2 flex-1 text-sm text-zinc-600 dark:text-zinc-300">{el.description}</p>
                   <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-zinc-100 pt-3 dark:border-zinc-800">
-                    {typeof el.ph === 'number' && (
-                      <span className="text-xs text-zinc-500">pH ≈ {el.ph}</span>
-                    )}
+                    {typeof el.ph === 'number' && <span className="text-xs text-zinc-500">pH ≈ {el.ph}</span>}
                     {typeof el.safetyLevel === 'number' && (
                       <span className="flex items-center gap-1.5 text-xs text-zinc-500">
                         <span className="flex gap-0.5" aria-hidden>

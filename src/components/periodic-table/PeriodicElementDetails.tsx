@@ -29,13 +29,7 @@ function formatValue(quantity: Quantity, locale: Locale): string {
   return `${formatter.format(quantity.value)} ${quantity.unit}`;
 }
 
-function DataQualityBadge({
-  qualifier,
-  dictionary,
-}: {
-  qualifier: DataQualifier;
-  dictionary: Dictionary;
-}) {
+function DataQualityBadge({ qualifier, dictionary }: { qualifier: DataQualifier; dictionary: Dictionary }) {
   const t = dictionary.periodicTable;
   if (qualifier === 'measured') return null;
   const tone =
@@ -45,7 +39,7 @@ function DataQualityBadge({
         ? 'border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200'
         : 'border-zinc-300 bg-zinc-50 text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300';
   return (
-    <span className={`inline-flex rounded-full border px-1.5 py-0.5 text-[10px] font-medium ${tone}`}>
+    <span className={`inline-flex rounded-full border px-1.5 py-0.5 text-xs font-medium ${tone}`}>
       {t.qualifiers[qualifier]}
     </span>
   );
@@ -66,7 +60,7 @@ function PropertyRow({
   return (
     <div className="flex items-baseline justify-between gap-3 border-b border-zinc-100 py-1.5 last:border-0 dark:border-zinc-800">
       <dt className="text-xs text-zinc-500 dark:text-zinc-400">{label}</dt>
-      <dd className="flex items-center gap-1.5 text-right text-sm font-medium">
+      <dd className="flex flex-wrap justify-end items-center gap-1.5 text-right font-mono text-sm font-medium">
         <span>{quantity.value === null ? t.noValue : formatValue(quantity, locale)}</span>
         <DataQualityBadge qualifier={quantity.qualifier} dictionary={dictionary} />
       </dd>
@@ -87,8 +81,7 @@ export default function PeriodicElementDetails({
   useEffect(() => {
     if (!element) return;
 
-    const previouslyFocused =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeRef.current?.focus();
@@ -142,9 +135,7 @@ export default function PeriodicElementDetails({
   const name = element.name[locale];
   const alternateName = element.name[locale === 'vi' ? 'en' : 'vi'];
   const neutrons =
-    element.atomicMass.value === null
-      ? null
-      : Math.round(element.atomicMass.value) - element.atomicNumber;
+    element.atomicMass.value === null ? null : Math.round(element.atomicMass.value) - element.atomicNumber;
   const references = element.referenceIds
     .map((id) => periodicTableReferences.find((reference) => reference.id === id))
     .filter((reference): reference is (typeof periodicTableReferences)[number] => Boolean(reference));
@@ -169,12 +160,12 @@ export default function PeriodicElementDetails({
         </p>
 
         <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-zinc-200 bg-white/95 p-4 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/95">
-          <div className="flex items-start gap-3">
+          <div className="flex items-start gap-2">
             <span
               aria-hidden
               className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
             >
-              <span className="font-mono text-[10px] opacity-70">{element.atomicNumber}</span>
+              <span className="font-mono text-xs opacity-70">{element.atomicNumber}</span>
               <span className="text-2xl font-bold leading-none">{element.symbol}</span>
             </span>
             <div>
@@ -195,7 +186,7 @@ export default function PeriodicElementDetails({
             type="button"
             onClick={onClose}
             aria-label={t.close}
-            className="rounded-lg border border-zinc-200 p-1.5 text-zinc-500 hover:bg-zinc-50 hover:text-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            className="rounded-lg border border-zinc-200 p-3 text-zinc-500 hover:bg-zinc-50 hover:text-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
           >
             <X size={16} aria-hidden />
           </button>
@@ -221,9 +212,7 @@ export default function PeriodicElementDetails({
               </div>
               <div className="border-b border-zinc-100 py-1.5 dark:border-zinc-800">
                 <dt className="text-xs text-zinc-500 dark:text-zinc-400">{t.group}</dt>
-                <dd className="text-sm font-medium">
-                  {element.group === null ? t.noValue : element.group}
-                </dd>
+                <dd className="text-sm font-medium">{element.group === null ? t.noValue : element.group}</dd>
               </div>
               <div className="border-b border-zinc-100 py-1.5 dark:border-zinc-800">
                 <dt className="text-xs text-zinc-500 dark:text-zinc-400">{t.period}</dt>
@@ -245,7 +234,7 @@ export default function PeriodicElementDetails({
                 <dd className="text-sm font-medium">{dictionary.review[element.reviewStatus]}</dd>
               </div>
             </dl>
-            <p className="mt-1 text-[10px] text-zinc-500 dark:text-zinc-400">{t.conditions}</p>
+            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{t.conditions}</p>
           </section>
 
           <section aria-labelledby="periodic-structure">
@@ -254,26 +243,24 @@ export default function PeriodicElementDetails({
             </h3>
             <dl className="mt-2 grid grid-cols-3 gap-2 text-center">
               <div className="rounded-lg bg-zinc-50 p-2 dark:bg-zinc-950/60">
-                <dt className="text-[10px] text-zinc-500 dark:text-zinc-400">{t.protons}</dt>
+                <dt className="text-xs text-zinc-500 dark:text-zinc-400">{t.protons}</dt>
                 <dd className="font-semibold">{element.atomicNumber}</dd>
               </div>
               <div className="rounded-lg bg-zinc-50 p-2 dark:bg-zinc-950/60">
-                <dt className="text-[10px] text-zinc-500 dark:text-zinc-400">{t.electrons}</dt>
+                <dt className="text-xs text-zinc-500 dark:text-zinc-400">{t.electrons}</dt>
                 <dd className="font-semibold">{element.atomicNumber}</dd>
               </div>
               <div className="rounded-lg bg-zinc-50 p-2 dark:bg-zinc-950/60">
-                <dt className="text-[10px] text-zinc-500 dark:text-zinc-400">{t.neutrons}</dt>
+                <dt className="text-xs text-zinc-500 dark:text-zinc-400">{t.neutrons}</dt>
                 <dd className="font-semibold">{neutrons ?? '—'}</dd>
               </div>
             </dl>
-            <p className="mt-1 text-[10px] text-zinc-500 dark:text-zinc-400">{t.neutronsNote}</p>
+            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">{t.neutronsNote}</p>
             <div className="mt-3 rounded-lg border border-zinc-200 bg-zinc-50 p-2.5 dark:border-zinc-800 dark:bg-zinc-950/60">
               <p className="text-xs text-zinc-500 dark:text-zinc-400">{t.configuration}</p>
-              <p className="mt-0.5 font-mono text-sm font-medium break-words">
-                {element.electronConfiguration}
-              </p>
+              <p className="mt-0.5 font-mono text-sm font-medium break-words">{element.electronConfiguration}</p>
               {element.electronConfigurationNote && (
-                <p className="mt-1 text-[10px] text-zinc-500 dark:text-zinc-400">
+                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
                   {element.electronConfigurationNote[locale]}
                 </p>
               )}
@@ -313,9 +300,7 @@ export default function PeriodicElementDetails({
             <dl className="mt-2">
               <div className="flex items-baseline justify-between gap-3 border-b border-zinc-100 py-1.5 dark:border-zinc-800">
                 <dt className="text-xs text-zinc-500 dark:text-zinc-400">{t.oxidationStates}</dt>
-                <dd className="text-right text-sm font-medium">
-                  {element.chemical.oxidationStates.join(', ')}
-                </dd>
+                <dd className="text-right text-sm font-medium">{element.chemical.oxidationStates.join(', ')}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-3 border-b border-zinc-100 py-1.5 dark:border-zinc-800">
                 <dt className="text-xs text-zinc-500 dark:text-zinc-400">{t.commonOxidationStates}</dt>

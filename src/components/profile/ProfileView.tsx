@@ -1,6 +1,9 @@
 'use client';
+import ConfirmAction from '../layout/ConfirmAction';
 
 import { useEffect } from 'react';
+import ThemeToggle from '../layout/ThemeToggle';
+import LanguageToggle from '../layout/LanguageToggle';
 import Link from 'next/link';
 import { Clock, History, RotateCcw, Star, Trash2, Undo2, FlaskConical } from 'lucide-react';
 
@@ -55,7 +58,21 @@ export default function ProfileView({ elements }: ProfileViewProps) {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-6">
-      <section className="rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
+      <h1 className="text-3xl font-bold">{dictionary.pages.profile.title}</h1>
+      <section className="rounded-2xl border border-line bg-surface p-5">
+        <h2 className="text-xl font-bold">{locale === 'vi' ? 'Tùy chọn hiển thị' : 'Display preferences'}</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="flex items-center justify-between rounded-xl bg-raised p-3">
+            {dictionary.app.toggleLanguage}
+            <LanguageToggle />
+          </div>
+          <div className="flex items-center justify-between rounded-xl bg-raised p-3">
+            {dictionary.app.toggleTheme}
+            <ThemeToggle />
+          </div>
+        </div>
+      </section>
+      <section className="rounded-2xl bg-surface border border-zinc-200 p-5 dark:border-zinc-800">
         <h2 className="flex items-center gap-2 font-bold">
           <History size={16} aria-hidden /> {dictionary.profile.progress}
         </h2>
@@ -72,40 +89,50 @@ export default function ProfileView({ elements }: ProfileViewProps) {
           >
             <Undo2 size={14} aria-hidden /> {dictionary.profile.undoLastMix}
           </button>
-          <button
-            type="button"
-            onClick={clearHistory}
-            disabled={history.length === 0}
-            className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 px-3 py-2 text-sm disabled:opacity-40 dark:border-zinc-700"
+          <ConfirmAction title={dictionary.profile.clearHistory} onConfirm={clearHistory}>
+            <button
+              type="button"
+
+              disabled={history.length === 0}
+              className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 px-3 py-2 text-sm disabled:opacity-40 dark:border-zinc-700"
+            >
+              <Trash2 size={14} aria-hidden /> {dictionary.profile.clearHistory}
+            </button>
+          </ConfirmAction>
+          <ConfirmAction title={dictionary.profile.resetLab} onConfirm={resetLab}>
+            <button
+              type="button"
+
+              className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 px-3 py-2 text-sm dark:border-zinc-700"
+            >
+              <RotateCcw size={14} aria-hidden /> {dictionary.profile.resetLab}
+            </button>
+          </ConfirmAction>
+          <Link
+            href="/lab/chemistry"
+            className="ml-auto self-center text-xs text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300"
           >
-            <Trash2 size={14} aria-hidden /> {dictionary.profile.clearHistory}
-          </button>
-          <button
-            type="button"
-            onClick={resetLab}
-            className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 px-3 py-2 text-sm dark:border-zinc-700"
-          >
-            <RotateCcw size={14} aria-hidden /> {dictionary.profile.resetLab}
-          </button>
-          <Link href="/" className="ml-auto self-center text-xs text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300">
             {dictionary.profile.undoResetNote} →
           </Link>
         </div>
       </section>
 
-      <section className="rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
+      <section className="rounded-2xl bg-surface border border-zinc-200 p-5 dark:border-zinc-800">
         <div className="flex items-center justify-between">
           <h3 className="flex items-center gap-2 font-bold">
             <Star size={16} aria-hidden /> {dictionary.profile.favorites}
           </h3>
-          <Link href="/elements" className="text-xs font-medium text-blue-600 hover:underline dark:text-blue-400">
+          <Link
+            href="/elements"
+            className="text-xs font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400"
+          >
             {dictionary.profile.browseElements}
           </Link>
         </div>
         {favorites.length === 0 ? (
           <p className="mt-2 text-sm text-zinc-500">
             {dictionary.profile.noFavorites}{' '}
-            <Link href="/elements" className="text-blue-600 hover:underline dark:text-blue-400">
+            <Link href="/elements" className="text-blue-600 underline underline-offset-2 dark:text-blue-400">
               {dictionary.profile.elementsCatalog}
             </Link>{' '}
             {dictionary.profile.noFavoritesSuffix}
@@ -139,19 +166,22 @@ export default function ProfileView({ elements }: ProfileViewProps) {
         )}
       </section>
 
-      <section className="rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
+      <section className="rounded-2xl bg-surface border border-zinc-200 p-5 dark:border-zinc-800">
         <div className="flex items-center justify-between">
           <h3 className="flex items-center gap-2 font-bold">
             <Clock size={16} aria-hidden /> {dictionary.profile.mixHistory}
           </h3>
-          <Link href="/reactions" className="text-xs font-medium text-blue-600 hover:underline dark:text-blue-400">
+          <Link
+            href="/reactions"
+            className="text-xs font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400"
+          >
             {dictionary.profile.browseReactions}
           </Link>
         </div>
         {history.length === 0 ? (
           <p className="mt-2 text-sm text-zinc-500">
             {dictionary.profile.noMixes}{' '}
-            <Link href="/" className="text-blue-600 hover:underline dark:text-blue-400">
+            <Link href="/lab/chemistry" className="text-blue-600 underline underline-offset-2 dark:text-blue-400">
               {dictionary.profile.lab}
             </Link>{' '}
             {dictionary.profile.noMixesSuffix}
@@ -186,9 +216,7 @@ export default function ProfileView({ elements }: ProfileViewProps) {
                           : 'border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-900 dark:bg-sky-950 dark:text-sky-300'
                       }`}
                     >
-                      {entry.reaction.effectType === 'toxic'
-                        ? dictionary.common.hazard
-                        : dictionary.common.model}
+                      {entry.reaction.effectType === 'toxic' ? dictionary.common.hazard : dictionary.common.model}
                     </span>
                   )}
                 </li>
@@ -198,7 +226,10 @@ export default function ProfileView({ elements }: ProfileViewProps) {
         )}
       </section>
 
-      <Link href="/" className="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400">
+      <Link
+        href="/lab/chemistry"
+        className="text-sm font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400"
+      >
         ← {dictionary.profile.backToLab}
       </Link>
     </div>
